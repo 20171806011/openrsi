@@ -111,7 +111,6 @@ jobs:
         run: OPENRSI_LEAN_BIN="$HOME/.elan/bin/lean" pytest verifier/tests/test_lean4.py verifier/tests/test_tasks_all_10.py -k lean -v
 
   frontend-tests:
-    if: ${{ hashFiles('frontend/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -124,8 +123,10 @@ jobs:
 
       - name: Typecheck, test, and build frontend
         run: |
-          cd frontend
-          npm ci
-          npm run typecheck
-          npm test
-          npm run build
+          if [ -f frontend/package.json ]; then
+            cd frontend
+            npm ci
+            npm run typecheck
+            npm test
+            npm run build
+          fi
