@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.leases.v1",
-  "updated_at": "2026-12-05T06:47:20Z",
+  "updated_at": "2026-12-05T06:52:12Z",
   "default_ttl_hours": 24,
   "max_renewals": 3,
   "leases": [
@@ -14,9 +14,9 @@
       "issue_number": 1,
       "status": "active",
       "claimed_at": "2026-12-05T06:47:20Z",
-      "expires_at": "2026-12-06T06:47:20Z",
-      "renewals": 0,
-      "last_renewed_at": null
+      "expires_at": "2026-12-06T06:52:12Z",
+      "renewals": 1,
+      "last_renewed_at": "2026-12-05T06:52:12Z"
     }
   ]
 }
