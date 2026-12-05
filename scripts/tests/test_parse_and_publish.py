@@ -30,10 +30,37 @@ from scripts.ci.publish_verdict import (
 )
 
 
+def _reset_test_leases(dst: Path) -> None:
+    data_dir = dst / "data"
+    leases_doc = json.loads((data_dir / "leases.json").read_text(encoding="utf-8"))
+    leases_doc["leases"] = []
+    (data_dir / "leases.json").write_text(json.dumps(leases_doc, indent=2) + "\n", encoding="utf-8")
+
+    tasks_doc = json.loads((data_dir / "tasks.json").read_text(encoding="utf-8"))
+    for task in tasks_doc.get("tasks", []):
+        task["status"] = "open"
+        task["active_lease_id"] = None
+        task["active_claimant_login"] = None
+        task["active_claimant_id"] = None
+        task["crowding_score"] = 0
+    (data_dir / "tasks.json").write_text(json.dumps(tasks_doc, indent=2) + "\n", encoding="utf-8")
+
+    dag_doc = json.loads((data_dir / "dag.json").read_text(encoding="utf-8"))
+    for node in dag_doc.get("nodes", []):
+        node["status"] = "open"
+    (data_dir / "dag.json").write_text(json.dumps(dag_doc, indent=2) + "\n", encoding="utf-8")
+
+    status_doc = json.loads((data_dir / "status.json").read_text(encoding="utf-8"))
+    status_doc["counts"]["tasks_open"] = status_doc["counts"]["tasks_total"]
+    status_doc["counts"]["active_leases"] = 0
+    (data_dir / "status.json").write_text(json.dumps(status_doc, indent=2) + "\n", encoding="utf-8")
+
+
 def _copy_ledger_tree(dst: Path) -> Path:
     for folder in ("data", "registry", "schemas", "scripts"):
         shutil.copytree(REPO_ROOT / folder, dst / folder)
     shutil.copy2(REPO_ROOT / "config.json", dst / "config.json")
+    _reset_test_leases(dst)
     return dst
 
 
@@ -190,11 +217,20 @@ def test_publish_verdict_pass_fail_graveyard_sanitization_and_summary_only(tmp_p
     assert changed_s is False and addr_s is None and "Score Card" in md_s
     assert (root / "data" / "artifacts.json").read_text(encoding="utf-8") == before_arts
 
-    # Passing verdict allocates [[rsi:b4-sample-efficient-opt:0002]] and updates SOTA
+    # Passing verdict allocates next sequence [[rsi:b4-sample-efficient-opt:NNNN]] and records artifact
+    existing_seqs = [
+        int(a["artifact_addr"].split(":")[-1].rstrip("]"))
+        for a in json.loads((root / "data" / "artifacts.json").read_text(encoding="utf-8"))["artifacts"]
+        if a["task_id"] == "b4-sample-efficient-opt"
+    ]
+    next_seq = max(existing_seqs, default=0) + 1
+    expected_addr = f"[[rsi:b4-sample-efficient-opt:{next_seq:04d}]]"
     env_ok, ver_ok = _make_env_and_verdict(root, submission_id="sub-pass-2", primary_score=1e-7)
     changed_p, addr_p, _ = publish_verdict(root, env_ok, ver_ok)
-    assert changed_p is True and addr_p == "[[rsi:b4-sample-efficient-opt:0002]]"
-    assert (root / "registry" / "artifacts" / "b4-sample-efficient-opt" / "rsi-b4-sample-efficient-opt-0002.json").is_file()
+    assert changed_p is True and addr_p == expected_addr
+    assert (
+        root / "registry" / "artifacts" / "b4-sample-efficient-opt" / f"rsi-b4-sample-efficient-opt-{next_seq:04d}.json"
+    ).is_file()
 
     # Failing verdict sanitizes XSS/delimiters in Failure Graveyard
     env_fail, ver_fail = _make_env_and_verdict(

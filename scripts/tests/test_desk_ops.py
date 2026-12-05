@@ -19,10 +19,37 @@ from scripts.ci.desk_ops import evaluate_readiness_gate, process_event
 from scripts.validate_schemas import validate_all
 
 
+def _reset_test_leases(dst: Path) -> None:
+    data_dir = dst / "data"
+    leases_doc = json.loads((data_dir / "leases.json").read_text(encoding="utf-8"))
+    leases_doc["leases"] = []
+    (data_dir / "leases.json").write_text(json.dumps(leases_doc, indent=2) + "\n", encoding="utf-8")
+
+    tasks_doc = json.loads((data_dir / "tasks.json").read_text(encoding="utf-8"))
+    for task in tasks_doc.get("tasks", []):
+        task["status"] = "open"
+        task["active_lease_id"] = None
+        task["active_claimant_login"] = None
+        task["active_claimant_id"] = None
+        task["crowding_score"] = 0
+    (data_dir / "tasks.json").write_text(json.dumps(tasks_doc, indent=2) + "\n", encoding="utf-8")
+
+    dag_doc = json.loads((data_dir / "dag.json").read_text(encoding="utf-8"))
+    for node in dag_doc.get("nodes", []):
+        node["status"] = "open"
+    (data_dir / "dag.json").write_text(json.dumps(dag_doc, indent=2) + "\n", encoding="utf-8")
+
+    status_doc = json.loads((data_dir / "status.json").read_text(encoding="utf-8"))
+    status_doc["counts"]["tasks_open"] = status_doc["counts"]["tasks_total"]
+    status_doc["counts"]["active_leases"] = 0
+    (data_dir / "status.json").write_text(json.dumps(status_doc, indent=2) + "\n", encoding="utf-8")
+
+
 def _copy_ledger_tree(dst: Path) -> Path:
     for folder in ("data", "registry", "schemas"):
         shutil.copytree(REPO_ROOT / folder, dst / folder)
     shutil.copy2(REPO_ROOT / "config.json", dst / "config.json")
+    _reset_test_leases(dst)
     return dst
 
 
