@@ -1,0 +1,20 @@
+{
+  "schema_version": "openrsi.status.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "ledger_commit": "day1-seed",
+  "platform_mode": "github_native",
+  "counts": {
+    "bottlenecks": 6,
+    "tasks_total": 10,
+    "tasks_open": 10,
+    "active_leases": 0,
+    "verified_artifacts": 10,
+    "graveyard_entries": 0,
+    "critiques": 0
+  },
+  "verifier_versions": {
+    "kernel": "0.1.0",
+    "sandbox_image": "openrsi-sandbox:py312",
+    "lean_toolchain": "v4.36.0"
+  }
+}

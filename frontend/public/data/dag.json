@@ -1,0 +1,153 @@
+{
+  "schema_version": "openrsi.dag.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "nodes": [
+    {
+      "id": "b1-kv-quant-2bit",
+      "task_id": "b1-kv-quant-2bit",
+      "bottleneck_id": "B1",
+      "label": "2-Bit KV Cache Quantization (< 2.00 bpc + 256B)",
+      "label_zh": "2-Bit KV 缓存量化 (<= 2.00 bpc + 256B)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 0.9353024499264015,
+      "artifact_addr": "[[rsi:b1-kv-quant-2bit:0001]]"
+    },
+    {
+      "id": "b1-o1-assoc-recall",
+      "task_id": "b1-o1-assoc-recall",
+      "bottleneck_id": "B1",
+      "label": "O(1)-Memory Streaming Associative Recall (<= 64 KB)",
+      "label_zh": "O(1) 常数内存流式联想召回 (<= 64 KB)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 0.983696080568901,
+      "artifact_addr": "[[rsi:b1-o1-assoc-recall:0001]]"
+    },
+    {
+      "id": "b1-sparse-routing",
+      "task_id": "b1-sparse-routing",
+      "bottleneck_id": "B1",
+      "label": "Sparse KV Block Routing (<= 1% blocks, <= 2.5% index)",
+      "label_zh": "稀疏 KV 块路由 (<= 1% 块选择, <= 2.5% 索引)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 1.0,
+      "artifact_addr": "[[rsi:b1-sparse-routing:0001]]"
+    },
+    {
+      "id": "b1-theory-error-bound",
+      "task_id": "b1-theory-error-bound",
+      "bottleneck_id": "B1",
+      "label": "Exact Rational S^3 Polytope Variance Certificate (K <= 256)",
+      "label_zh": "有理数 S^3 多面体覆盖方差证书 (K <= 256)",
+      "status": "open",
+      "track": "track_a_exact",
+      "sota_score": 0.25,
+      "artifact_addr": "[[rsi:b1-theory-error-bound:0001]]"
+    },
+    {
+      "id": "b1-theory-error-bound-lean",
+      "task_id": "b1-theory-error-bound-lean",
+      "bottleneck_id": "B1",
+      "label": "Formal Lean 4 Proof: S^3 Polytope Variance Bound (Zero-Mathlib)",
+      "label_zh": "Lean 4 形式化证明：S^3 多面体方差上界（零 Mathlib）",
+      "status": "open",
+      "track": "track_a_lean",
+      "sota_score": 0.25,
+      "artifact_addr": "[[rsi:b1-theory-error-bound-lean:0001]]"
+    },
+    {
+      "id": "b2-continual-update",
+      "task_id": "b2-continual-update",
+      "bottleneck_id": "B2",
+      "label": "Continual Learning Across 5 Skewed Subspaces",
+      "label_zh": "5 个倾斜子空间下的无遗忘持续学习",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 0.8625,
+      "artifact_addr": "[[rsi:b2-continual-update:0001]]"
+    },
+    {
+      "id": "b3-deep-reasoning-loop",
+      "task_id": "b3-deep-reasoning-loop",
+      "bottleneck_id": "B3",
+      "label": "Bounded Deep Reasoning Loop (<= 48 step_oracle calls)",
+      "label_zh": "有界深度推理循环 (<= 48 次 step_oracle 调用)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 1.0,
+      "artifact_addr": "[[rsi:b3-deep-reasoning-loop:0001]]"
+    },
+    {
+      "id": "b4-sample-efficient-opt",
+      "task_id": "b4-sample-efficient-opt",
+      "bottleneck_id": "B4",
+      "label": "Sample-Efficient Ill-Conditioned Optimization (<= 80 grad_oracle calls)",
+      "label_zh": "高条件数病态目标函数样本高效优化 (<= 80 次 grad_oracle 调用)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 2.993406803640723e-08,
+      "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]"
+    },
+    {
+      "id": "b5-length-extrapolation",
+      "task_id": "b5-length-extrapolation",
+      "bottleneck_id": "B5",
+      "label": "Algorithmic Length Extrapolation (L<=16 -> L=1024, <=32 KB)",
+      "label_zh": "算法长度外推 (L<=16 训练 -> L=1024 测试, <=32 KB)",
+      "status": "open",
+      "track": "track_b_python",
+      "sota_score": 1.0,
+      "artifact_addr": "[[rsi:b5-length-extrapolation:0001]]"
+    },
+    {
+      "id": "b6-low-rank-tensor",
+      "task_id": "b6-low-rank-tensor",
+      "bottleneck_id": "B6",
+      "label": "Exact Low-Rank Bilinear Matrix Multiplication Tensors",
+      "label_zh": "精确低秩双线性矩阵乘法张量分解",
+      "status": "open",
+      "track": "track_a_exact",
+      "sota_score": 119.0,
+      "artifact_addr": "[[rsi:b6-low-rank-tensor:0001]]"
+    }
+  ],
+  "edges": [
+    {
+      "source": "b1-theory-error-bound",
+      "target": "b1-theory-error-bound-lean",
+      "relation": "companion"
+    },
+    {
+      "source": "b1-theory-error-bound",
+      "target": "b1-kv-quant-2bit",
+      "relation": "informs"
+    },
+    {
+      "source": "b1-kv-quant-2bit",
+      "target": "b1-sparse-routing",
+      "relation": "informs"
+    },
+    {
+      "source": "b1-o1-assoc-recall",
+      "target": "b5-length-extrapolation",
+      "relation": "informs"
+    },
+    {
+      "source": "b1-sparse-routing",
+      "target": "b3-deep-reasoning-loop",
+      "relation": "informs"
+    },
+    {
+      "source": "b4-sample-efficient-opt",
+      "target": "b2-continual-update",
+      "relation": "informs"
+    },
+    {
+      "source": "b6-low-rank-tensor",
+      "target": "b1-o1-assoc-recall",
+      "relation": "informs"
+    }
+  ]
+}

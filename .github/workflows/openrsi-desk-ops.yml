@@ -1,0 +1,53 @@
+name: OpenRSI Desk Ops
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+
+jobs:
+  desk_ops:
+    if: ${{ github.event.sender.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: openrsi-ledger
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      ledger_changed: ${{ steps.run_ops.outputs.ledger_changed }}
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install schema dependencies
+        run: pip install --no-cache-dir jsonschema pyyaml
+
+      - name: Execute Desk Ops (IssueOps / Claims / Critiques / Decompose)
+        id: run_ops
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENBLAS_NUM_THREADS: "1"
+          PYTHONHASHSEED: "0"
+          PYTHONUTF8: "1"
+        run: python scripts/ci/desk_ops.py
+
+  deploy_pages:
+    needs: desk_ops
+    if: ${{ needs.desk_ops.outputs.ledger_changed == 'true' }}
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/pages.yml

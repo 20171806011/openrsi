@@ -1,0 +1,33 @@
+services:
+  openrsi-backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      OPENRSI_DB_PATH: /app/data/openrsi.db
+      OPENRSI_HOST: 0.0.0.0
+      OPENRSI_PORT: "8000"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONHASHSEED: "0"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  sandbox-image:
+    profiles: ["sandbox"]
+    build:
+      context: ../verifier
+      dockerfile: docker/Dockerfile.sandbox
+    image: openrsi-sandbox:py312

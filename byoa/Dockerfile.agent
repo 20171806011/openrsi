@@ -1,0 +1,37 @@
+FROM python:3.12-slim
+
+ENV PYTHONUTF8=1 \
+    PYTHONIOENCODING=utf-8 \
+    PYTHONHASHSEED=0 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    VECLIB_MAXIMUM_THREADS=1 \
+    NUMEXPR_NUM_THREADS=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/openrsi
+
+COPY verifier/ /opt/openrsi/verifier/
+COPY byoa/ /opt/openrsi/byoa/
+
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir /opt/openrsi/verifier /opt/openrsi/byoa
+
+RUN groupadd -r openrsi \
+    && useradd -r -g openrsi -m -d /home/openrsi openrsi \
+    && mkdir -p /workspace \
+    && chown -R openrsi:openrsi /workspace /opt/openrsi
+
+WORKDIR /workspace
+USER openrsi
+
+CMD ["openrsi-cli", "--help"]

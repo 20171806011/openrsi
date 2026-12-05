@@ -1,0 +1,41 @@
+{
+  "submission_id": "day1-b6-low-rank-tensor-0001",
+  "task_id": "b6-low-rank-tensor",
+  "track": "track_a_exact",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "7d60857edfc5d3651fb15387f8739c3030232ad3751c245fee684e0711b189c4",
+  "artifact_addr": "[[rsi:b6-low-rank-tensor:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b6-low-rank-tensor-0001",
+    "task_id": "b6-low-rank-tensor",
+    "track": "track_a_exact",
+    "code_sha256": "7d60857edfc5d3651fb15387f8739c3030232ad3751c245fee684e0711b189c4",
+    "spec_sha256": "1a44b60721cf06d7f4a3313c2698f55b877541a9936fd5f8ba97bedd727d43ea",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 119.0,
+    "metrics": {
+      "rank_333": 23,
+      "rank_345": 47,
+      "rank_444": 49,
+      "total_rank": 119,
+      "entries_checked": 8425,
+      "exact_mismatches": 0
+    },
+    "budget_report": {
+      "rank": 119,
+      "runtime_ms": 30.999999999039574
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "3cc305c51fd1ebbde1d8b6d7b5e6b3c0afa5d436641eec93133191a75abbdeb9",
+    "sanitized_diagnostics": "Exact rational contraction verified: =23, =47, =49 (total=119, entries_checked=8425, mismatches=0)",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:52.008358Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

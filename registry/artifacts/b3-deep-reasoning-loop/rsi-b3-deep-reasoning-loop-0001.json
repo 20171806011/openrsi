@@ -1,0 +1,33 @@
+{
+  "artifact_addr": "[[rsi:b3-deep-reasoning-loop:0001]]",
+  "task_id": "b3-deep-reasoning-loop",
+  "submission_id": "day1-b3-deep-reasoning-loop-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "288ef09c264481ac48ea5e2b83a820b8f9b06cac0537aac43c230387d7fbbec0",
+  "spec_sha256": "2678ee7e9bb04f68a492a5e475db8d99858487bdd631aca7e218b75afd25e3f6",
+  "verdict_sha256": "744762fe9287550ba6540dd9cc9b01eb5cf4f278140f0c001607940bffd4f1d9",
+  "primary_score": 1.0,
+  "metrics": {
+    "solve_rate_public": 1.0,
+    "solve_rate_anticheat": 1.0,
+    "mean_steps": 32.4,
+    "max_steps": 41
+  },
+  "registry_path": "registry/artifacts/b3-deep-reasoning-loop/rsi-b3-deep-reasoning-loop-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "calls": 41,
+    "steps": 41,
+    "runtime_ms": 2188.000000001921,
+    "peak_rss_bytes": 75059200
+  },
+  "seed_commitment": "7571a859ad181e275de0ce835e8db305a1409e6ffb71cc45d428e3a4dad5a04a",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine Informed A* baseline for b3-deep-reasoning-loop.\"\"\"\n\nimport heapq\n\n\ndef solve_reasoning_chain(problem_meta: dict, step_oracle) -> list[int]:\n    start = int(problem_meta[\"start\"])\n    goal = int(problem_meta[\"goal\"])\n    adj = problem_meta[\"adj\"]\n    h_est = problem_meta[\"h_est\"]\n    node_features = problem_meta[\"node_features\"]\n\n    res0 = step_oracle(start)\n    if res0[\"is_goal\"]:\n        return [start]\n    h0 = float(res0[\"true_dist\"]) if res0[\"true_dist\"] >= 0 else float(h_est[start])\n\n    parent = {start: -1}\n    visited = {start}\n    pq: list[tuple[float, int, int, float]] = []\n    counter = 0\n\n    for v in adj[start]:\n        counter += 1\n        clue_v = float(node_features[v][1])\n        f_v = 1.0 + max(0.0, h0 - 1.0) + (1.0 - clue_v) * 10.0 + 1.5 * abs(float(h_est[v]) - (h0 - 1.0))\n        parent[v] = start\n        heapq.heappush(pq, (f_v, counter, v, 1.0))\n\n    calls = 1\n    while pq and calls < 48:\n        _, _, u, g_u = heapq.heappop(pq)\n        if u in visited:\n            continue\n        visited.add(u)\n        res = step_oracle(u)\n        calls += 1\n        if res[\"is_goal\"]:\n            path = [u]\n            cur = u\n            while parent[cur] != -1:\n                cur = parent[cur]\n                path.append(cur)\n            path.reverse()\n            return path\n        if not res[\"valid\"]:\n            continue\n        h_u = float(res[\"true_dist\"])\n        for v in adj[u]:\n            if v in visited:\n                continue\n            counter += 1\n            clue_v = float(node_features[v][1])\n            f_v = (\n                (g_u + 1.0)\n                + max(0.0, h_u - 1.0)\n                + (1.0 - clue_v) * 10.0\n                + 1.5 * abs(float(h_est[v]) - (h_u - 1.0))\n            )\n            if v not in parent:\n                parent[v] = u\n            heapq.heappush(pq, (f_v, counter, v, g_u + 1.0))\n\n    return [start]\n"
+}

@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# Lean 4
+.lake/
+*.olean
+*.ilean
+*.trace
+
+# Static site build output
+_site/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# SQLite WAL / Local Backend Runtime
+backend_data/
+/backend/data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+.playwright-mcp/
+playwright-report/
+test-results/
+
+# Local Agent Orchestration Metadata (never push to public repo)
+.agents/

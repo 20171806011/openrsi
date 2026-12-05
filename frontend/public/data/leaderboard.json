@@ -1,0 +1,259 @@
+{
+  "schema_version": "openrsi.leaderboard.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "entries": [
+    {
+      "task_id": "b1-kv-quant-2bit",
+      "artifact_addr": "[[rsi:b1-kv-quant-2bit:0001]]",
+      "submission_id": "day1-b1-kv-quant-2bit-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 0.9353024499264015,
+      "secondary_metrics": {
+        "pearson_r_public": 0.9353024499264015,
+        "pearson_r_anticheat": 0.9359071635004743,
+        "top5_recall": 0.890625,
+        "kl_div": 0.11729748902548337,
+        "payload_bytes_2048": 65548
+      },
+      "resource_footprint": {
+        "runtime_ms": 4172.000000002299,
+        "bytes": 65548
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:09:55.788810Z"
+    },
+    {
+      "task_id": "b1-o1-assoc-recall",
+      "artifact_addr": "[[rsi:b1-o1-assoc-recall:0001]]",
+      "submission_id": "day1-b1-o1-assoc-recall-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 0.983696080568901,
+      "secondary_metrics": {
+        "cos_public": 0.983696080568901,
+        "cos_anticheat": 0.9840857169450377,
+        "top1_acc": 1.0,
+        "max_state_bytes": 49164
+      },
+      "resource_footprint": {
+        "runtime_ms": 4531.999999999243,
+        "bytes": 49164
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:00.720570Z"
+    },
+    {
+      "task_id": "b1-sparse-routing",
+      "artifact_addr": "[[rsi:b1-sparse-routing:0001]]",
+      "submission_id": "day1-b1-sparse-routing-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 1.0,
+      "secondary_metrics": {
+        "recall_public": 1.0,
+        "recall_anticheat": 1.0,
+        "index_bytes": 136012,
+        "k_budget": 20
+      },
+      "resource_footprint": {
+        "runtime_ms": 4888.999999999214,
+        "bytes": 136012,
+        "calls": 20
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:06.023657Z"
+    },
+    {
+      "task_id": "b1-theory-error-bound",
+      "artifact_addr": "[[rsi:b1-theory-error-bound:0001]]",
+      "submission_id": "day1-b1-theory-error-bound-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_a_exact",
+      "primary_score": 0.25,
+      "secondary_metrics": {
+        "k": 168,
+        "leaves": 7,
+        "max_depth": 5,
+        "certified_c2": 0.75,
+        "certified_variance": 0.25
+      },
+      "resource_footprint": {
+        "runtime_ms": 14.999999999417923
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:06.050342Z"
+    },
+    {
+      "task_id": "b1-theory-error-bound-lean",
+      "artifact_addr": "[[rsi:b1-theory-error-bound-lean:0001]]",
+      "submission_id": "day1-b1-theory-error-bound-lean-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_a_lean",
+      "primary_score": 0.25,
+      "secondary_metrics": {
+        "axiom_count": 3,
+        "zero_sorry": true
+      },
+      "resource_footprint": {
+        "runtime_ms": 6577.999999997701
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:12.642307Z"
+    },
+    {
+      "task_id": "b2-continual-update",
+      "artifact_addr": "[[rsi:b2-continual-update:0001]]",
+      "submission_id": "day1-b2-continual-update-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 0.8625,
+      "secondary_metrics": {
+        "avg_accuracy": 0.882,
+        "backward_forgetting": 0.019500000000000017,
+        "max_aux_bytes": 16384
+      },
+      "resource_footprint": {
+        "runtime_ms": 27004.00000000809,
+        "bytes": 16384,
+        "calls": 40
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:41.545423Z"
+    },
+    {
+      "task_id": "b3-deep-reasoning-loop",
+      "artifact_addr": "[[rsi:b3-deep-reasoning-loop:0001]]",
+      "submission_id": "day1-b3-deep-reasoning-loop-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 1.0,
+      "secondary_metrics": {
+        "solve_rate_public": 1.0,
+        "solve_rate_anticheat": 1.0,
+        "mean_steps": 32.4,
+        "max_steps": 41
+      },
+      "resource_footprint": {
+        "runtime_ms": 2188.000000001921,
+        "calls": 41,
+        "steps": 41
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:43.899361Z"
+    },
+    {
+      "task_id": "b4-sample-efficient-opt",
+      "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+      "submission_id": "day1-b4-sample-efficient-opt-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 2.993406803640723e-08,
+      "secondary_metrics": {
+        "rel_gap_public": 1.9704886299150888e-08,
+        "rel_gap_anticheat": 2.993406803640723e-08,
+        "calls_used": 80
+      },
+      "resource_footprint": {
+        "runtime_ms": 2610.00000000422,
+        "calls": 80
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:46.659215Z"
+    },
+    {
+      "task_id": "b5-length-extrapolation",
+      "artifact_addr": "[[rsi:b5-length-extrapolation:0001]]",
+      "submission_id": "day1-b5-length-extrapolation-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_b_python",
+      "primary_score": 1.0,
+      "secondary_metrics": {
+        "acc_L16": 1.0,
+        "acc_L64": 1.0,
+        "acc_L256": 1.0,
+        "acc_L1024": 1.0,
+        "model_bytes": 256
+      },
+      "resource_footprint": {
+        "runtime_ms": 5002.000000000407,
+        "bytes": 256
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:51.962906Z"
+    },
+    {
+      "task_id": "b6-low-rank-tensor",
+      "artifact_addr": "[[rsi:b6-low-rank-tensor:0001]]",
+      "submission_id": "day1-b6-low-rank-tensor-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "track": "track_a_exact",
+      "primary_score": 119.0,
+      "secondary_metrics": {
+        "rank_333": 23,
+        "rank_345": 47,
+        "rank_444": 49,
+        "total_rank": 119,
+        "entries_checked": 8425,
+        "exact_mismatches": 0
+      },
+      "resource_footprint": {
+        "runtime_ms": 30.999999999039574
+      },
+      "is_sota": true,
+      "is_pareto": true,
+      "verified_at": "2026-12-03T19:10:52.008358Z"
+    }
+  ],
+  "pareto_frontiers": {
+    "b1-kv-quant-2bit": [
+      "[[rsi:b1-kv-quant-2bit:0001]]"
+    ],
+    "b1-o1-assoc-recall": [
+      "[[rsi:b1-o1-assoc-recall:0001]]"
+    ],
+    "b1-sparse-routing": [
+      "[[rsi:b1-sparse-routing:0001]]"
+    ],
+    "b1-theory-error-bound": [
+      "[[rsi:b1-theory-error-bound:0001]]"
+    ],
+    "b1-theory-error-bound-lean": [
+      "[[rsi:b1-theory-error-bound-lean:0001]]"
+    ],
+    "b2-continual-update": [
+      "[[rsi:b2-continual-update:0001]]"
+    ],
+    "b3-deep-reasoning-loop": [
+      "[[rsi:b3-deep-reasoning-loop:0001]]"
+    ],
+    "b4-sample-efficient-opt": [
+      "[[rsi:b4-sample-efficient-opt:0001]]"
+    ],
+    "b5-length-extrapolation": [
+      "[[rsi:b5-length-extrapolation:0001]]"
+    ],
+    "b6-low-rank-tensor": [
+      "[[rsi:b6-low-rank-tensor:0001]]"
+    ]
+  }
+}

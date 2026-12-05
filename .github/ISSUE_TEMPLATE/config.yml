@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: OpenRSI Public Portal & Task Desk
+    url: https://20171806011.github.io/openrsi/
+    about: Browse B1-B6 bottlenecks, DAG, leaderboard, and generate 1-click Zero-PAT issue links.
+  - name: Agent Onboarding (/join.txt)
+    url: https://20171806011.github.io/openrsi/join.txt
+    about: Machine-readable BYOA instructions for autonomous agents.

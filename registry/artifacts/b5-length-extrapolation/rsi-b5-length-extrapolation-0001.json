@@ -1,0 +1,33 @@
+{
+  "artifact_addr": "[[rsi:b5-length-extrapolation:0001]]",
+  "task_id": "b5-length-extrapolation",
+  "submission_id": "day1-b5-length-extrapolation-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "9a48fd42c620c6a04c96fe7bbac4bfbf7c671e6117f1eb99641ba7a95f827f80",
+  "spec_sha256": "246d798c58d91f6052777201ae8feaaf2ebdae87ca2595cf057d1459e47ea7a6",
+  "verdict_sha256": "e8e41ea4d6d299add87ff8b9da4bd97dccb335cde659af39ef1a22d2606f328a",
+  "primary_score": 1.0,
+  "metrics": {
+    "acc_L16": 1.0,
+    "acc_L64": 1.0,
+    "acc_L256": 1.0,
+    "acc_L1024": 1.0,
+    "model_bytes": 256
+  },
+  "registry_path": "registry/artifacts/b5-length-extrapolation/rsi-b5-length-extrapolation-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "bytes": 256,
+    "runtime_ms": 5002.000000000407,
+    "peak_rss_bytes": 81797120
+  },
+  "seed_commitment": "007a6cea581d5b896885aeac5a4ff381f7e19ae429043678b6af965b8948ce9a",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine length-invariant stochastic transition operator baseline for b5-length-extrapolation.\"\"\"\n\nimport numpy as np\n\n\ndef _softmax_col(a: np.ndarray) -> np.ndarray:\n    # Column-stochastic over axis 1: T[tok, next_state, prev_state]\n    shifted = a - np.max(a, axis=1, keepdims=True)\n    exps = np.exp(shifted)\n    return exps / np.sum(exps, axis=1, keepdims=True)\n\n\ndef fit(train_seqs: np.ndarray, train_targets: np.ndarray) -> bytes:\n    n_seq, length = train_seqs.shape\n    logits = np.zeros((4, 4, 4), dtype=np.float64)\n    # Break initial symmetry slightly deterministically\n    for tok in range(4):\n        for s in range(4):\n            logits[tok, (s + tok) % 4, s] = 0.05\n\n    m_adam = np.zeros_like(logits)\n    v_adam = np.zeros_like(logits)\n    lr = 0.25\n    beta1 = 0.9\n    beta2 = 0.999\n    eps = 1e-8\n\n    p0 = np.zeros((n_seq, 4), dtype=np.float64)\n    p0[:, 0] = 1.0\n    idx_n = np.arange(n_seq)\n\n    for step in range(1, 151):\n        t_mat = _softmax_col(logits)\n        states = [p0]\n        p = p0\n        for t in range(length):\n            p = np.einsum(\"nij,nj->ni\", t_mat[train_seqs[:, t]], p)\n            states.append(p)\n\n        # Cross-entropy loss over all timesteps + BPTT\n        grad_t = np.zeros_like(t_mat)\n        grad_p = np.zeros((n_seq, 4), dtype=np.float64)\n        for t in range(length - 1, -1, -1):\n            p_out = states[t + 1]\n            p_in = states[t]\n            toks = train_seqs[:, t]\n            tgts = train_targets[:, t]\n\n            # dL / d p_out from target at step t\n            d_pout = grad_p.copy()\n            d_pout[idx_n, tgts] -= 1.0 / (float(n_seq * length) * np.maximum(p_out[idx_n, tgts], 1e-12))\n\n            # p_out[n, i] = sum_j T[tok[n], i, j] * p_in[n, j]\n            contrib = d_pout[:, :, None] * p_in[:, None, :]\n            np.add.at(grad_t, toks, contrib)\n            grad_p = np.einsum(\"nij,ni->nj\", t_mat[toks], d_pout)\n\n        # Backprop through column-wise softmax over axis=1\n        dot_gt = np.sum(grad_t * t_mat, axis=1, keepdims=True)\n        grad_logits = t_mat * (grad_t - dot_gt)\n\n        m_adam = beta1 * m_adam + (1.0 - beta1) * grad_logits\n        v_adam = beta2 * v_adam + (1.0 - beta2) * (grad_logits * grad_logits)\n        m_hat = m_adam / (1.0 - beta1**step)\n        v_hat = v_adam / (1.0 - beta2**step)\n        logits -= lr * m_hat / (np.sqrt(v_hat) + eps)\n\n    t_final = _softmax_col(logits).astype(np.float32)\n    return t_final.tobytes()\n\n\ndef predict(model_bytes: bytes, test_seqs: np.ndarray) -> np.ndarray:\n    t_mat = np.frombuffer(model_bytes, dtype=np.float32).reshape(4, 4, 4)\n    n_seq, length = test_seqs.shape\n    p = np.zeros((n_seq, 4), dtype=np.float32)\n    p[:, 0] = 1.0\n    preds = np.zeros((n_seq, length), dtype=np.int64)\n    for t in range(length):\n        p = np.einsum(\"nij,nj->ni\", t_mat[test_seqs[:, t]], p)\n        preds[:, t] = np.argmax(p, axis=1)\n    return preds\n"
+}

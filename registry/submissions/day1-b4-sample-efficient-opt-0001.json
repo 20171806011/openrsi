@@ -1,0 +1,39 @@
+{
+  "submission_id": "day1-b4-sample-efficient-opt-0001",
+  "task_id": "b4-sample-efficient-opt",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "58263f3af830da7684a59110aa2ec9aabff19d4adcc3a1a4e853328caac04111",
+  "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b4-sample-efficient-opt-0001",
+    "task_id": "b4-sample-efficient-opt",
+    "track": "track_b_python",
+    "code_sha256": "58263f3af830da7684a59110aa2ec9aabff19d4adcc3a1a4e853328caac04111",
+    "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 2.993406803640723e-08,
+    "metrics": {
+      "rel_gap_public": 1.9704886299150888e-08,
+      "rel_gap_anticheat": 2.993406803640723e-08,
+      "calls_used": 80
+    },
+    "budget_report": {
+      "calls": 80,
+      "runtime_ms": 2610.00000000422,
+      "peak_rss_bytes": 75407360
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "72b6c959368e621c18fe2c480ad441be607e241bd9f41b3dfeef29bd3f3004ef",
+    "sanitized_diagnostics": "public_rel_gap=1.970e-08, anti_cheat_rel_gap=2.993e-08, max_calls=80/80",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:46.659215Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

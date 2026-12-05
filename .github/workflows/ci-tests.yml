@@ -1,0 +1,131 @@
+name: OpenRSI CI Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-and-static-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier and audit dependencies
+        run: pip install --no-cache-dir "./verifier[dev]" pyyaml
+
+      - name: Audit workflow security invariants
+        run: python scripts/audit_workflows.py
+
+      - name: Validate config, ledger, and verifier schemas
+        run: python scripts/validate_schemas.py
+
+      - name: Run verifier test suite
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          PYTHONHASHSEED: "0"
+          PYTHONUTF8: "1"
+        run: pytest verifier/tests -v
+
+      - name: Run CI scripts unit tests
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ -d scripts/tests ]; then
+            pytest scripts/tests -v
+          fi
+
+      - name: Build and smoke-test hardened Docker sandbox
+        run: |
+          docker build -t openrsi-sandbox:py312 -f verifier/docker/Dockerfile.sandbox verifier/docker
+          docker run --rm --network=none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit=32 --memory=512m --cpus=1.0 --user 65534:65534 openrsi-sandbox:py312 python -I -u -c "import numpy, scipy, pydantic; print('docker-smoke-ok')"
+
+      - name: Run live Tier 1 Docker verifier tests
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          PYTHONHASHSEED: "0"
+          PYTHONUTF8: "1"
+        run: |
+          openrsi-verifier self-test --sandbox docker
+          pytest verifier/tests -k "docker or cli" -v
+          pytest tests/e2e/test_r3_schemas_and_kernel.py -m docker_only -v
+
+      - name: Build backend and BYOA Docker images
+        run: |
+          docker build -t openrsi-backend:ci -f backend/Dockerfile .
+          docker build -t openrsi-agent:ci -f byoa/Dockerfile.agent .
+
+      - name: Run backend tests (if present)
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ -f backend/pyproject.toml ]; then
+            pip install --no-cache-dir "./backend[dev]"
+            pytest backend/tests -v
+          fi
+
+      - name: Run BYOA tests (if present)
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          if [ -f byoa/pyproject.toml ]; then
+            pip install --no-cache-dir "./byoa[dev]"
+            pytest byoa/tests -v
+            bash byoa/openrsi-local-check.sh b1-kv-quant-2bit submissions/b1-kv-quant-2bit/day1-baseline/b1_kv_quant_2bit.py
+          fi
+
+  lean4-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier
+        run: pip install --no-cache-dir "./verifier[dev]"
+
+      - name: Install standalone Lean v4.36.0 (zero Mathlib)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0 --no-modify-path
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Run Lean 4 verifier tests
+        env:
+          PYTHONUTF8: "1"
+        run: OPENRSI_LEAN_BIN="$HOME/.elan/bin/lean" pytest verifier/tests/test_lean4.py verifier/tests/test_tasks_all_10.py -k lean -v
+
+  frontend-tests:
+    if: ${{ hashFiles('frontend/package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Typecheck, test, and build frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run typecheck
+          npm test
+          npm run build

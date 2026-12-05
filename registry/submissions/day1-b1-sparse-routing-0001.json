@@ -1,0 +1,41 @@
+{
+  "submission_id": "day1-b1-sparse-routing-0001",
+  "task_id": "b1-sparse-routing",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "35a05c50f387c7559d9a7f6a085b0dcccde86f55f350b99d1012cb1ae627835f",
+  "artifact_addr": "[[rsi:b1-sparse-routing:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b1-sparse-routing-0001",
+    "task_id": "b1-sparse-routing",
+    "track": "track_b_python",
+    "code_sha256": "35a05c50f387c7559d9a7f6a085b0dcccde86f55f350b99d1012cb1ae627835f",
+    "spec_sha256": "1f58b293f8ea319d779951bb129d886a65ce10ccf4164dfb2f2192d4df1615c6",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 1.0,
+    "metrics": {
+      "recall_public": 1.0,
+      "recall_anticheat": 1.0,
+      "index_bytes": 136012,
+      "k_budget": 20
+    },
+    "budget_report": {
+      "bytes": 136012,
+      "calls": 20,
+      "runtime_ms": 4888.999999999214,
+      "peak_rss_bytes": 104968192
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "7049123e054ca32848d1978ce6b5fdc9f14255a16df0b7d2682acaaa49307ff6",
+    "sanitized_diagnostics": "public_top5_recall=1.0000, anti_cheat_top5_recall=1.0000, index=136012/204800 B",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:06.023657Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

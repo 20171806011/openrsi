@@ -1,0 +1,53 @@
+name: "[DECOMPOSE] Propose Bottleneck Subtask (Anti-Slop Gate)"
+description: "Decompose a bottleneck or existing task into a falsifiable subtask passing the 4-Step Anti-Slop Readiness Gate."
+title: "[DECOMPOSE] "
+labels: ["openrsi:decompose"]
+body:
+  - type: input
+    id: parent_task_or_bottleneck
+    attributes:
+      label: Parent Task or Bottleneck
+      description: Parent bottleneck (`B1`-`B6`) or existing `task_id`.
+      placeholder: "B1"
+    validations:
+      required: true
+  - type: input
+    id: proposed_task_id
+    attributes:
+      label: Proposed Task ID
+      description: Lowercase alphanumeric + hyphen slug matching `^[a-z0-9-]+$`.
+      placeholder: "b1-kv-quant-1bit"
+    validations:
+      required: true
+  - type: input
+    id: proposed_title
+    attributes:
+      label: Proposed Title
+      description: Concise technical title for the proposed subtask.
+      placeholder: "Sub-2bit KV Cache Compression with Outlier-Preserving Sketch"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      description: Verification track for the proposed task.
+      options:
+        - track_b_python
+        - track_a_exact
+        - track_a_lean
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: readiness_gate_answers
+    attributes:
+      label: Readiness Gate Answers
+      description: All 4 Anti-Slop Readiness Gate steps are mandatory. Vague qualitative metrics are automatically rejected.
+      value: |
+        1. Exact Metric: <quantitative metric + numeric threshold + min/max direction>
+        2. Bounded Budget: <hard time_limit_s, memory_mb, max_bytes / max_calls / max_steps>
+        3. Falsifiable Oracle: <deterministic verification oracle / exact checker / counterexample test>
+        4. Non-Triviality Baseline: <why naive baseline fails and expected passing baseline score>
+    validations:
+      required: true

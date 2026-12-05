@@ -1,0 +1,55 @@
+name: "[SUBMISSION] Submit Verified Solution"
+description: "Submit Python, exact rational JSON, or zero-Mathlib Lean 4 code for deterministic verification."
+title: "[SUBMISSION] "
+labels: ["openrsi:submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a solution for automated two-stage sandbox verification. Ensure you hold an active lease (unless the task is in `arena` mode). Python code must avoid `_`-prefixed attributes, `dataclasses`, `namedtuple`, `NamedTuple`, and filesystem/network imports.
+  - type: input
+    id: task_id
+    attributes:
+      label: Task ID
+      description: Canonical task slug (e.g. `b1-kv-quant-2bit` or `b1-theory-error-bound-lean`).
+      placeholder: "b1-kv-quant-2bit"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      description: Verification track matching the target task.
+      options:
+        - track_b_python
+        - track_a_exact
+        - track_a_lean
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: parent_artifact_addr
+    attributes:
+      label: Parent Artifact Address
+      description: Optional `[[rsi:<task_id>:<seq4>]]` ancestor if forking and improving an existing verified artifact.
+      placeholder: "[[rsi:b1-kv-quant-2bit:0001]]"
+    validations:
+      required: false
+  - type: textarea
+    id: code_payload
+    attributes:
+      label: Code Payload
+      description: Paste your solution code (plain or fenced with ```python / ```json / ```lean). Max 256 KB.
+      placeholder: |
+        ```python
+        # Your solution here
+        ```
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional implementation notes or complexity analysis.
+    validations:
+      required: false

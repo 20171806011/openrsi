@@ -1,0 +1,94 @@
+{
+  "schema_version": "openrsi.bottlenecks.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "bottlenecks": [
+    {
+      "id": "B1",
+      "title": "1M+ Context & Memory Wall",
+      "title_zh": "百万级上下文与内存墙",
+      "description": "Sub-linear KV compression, O(1) state associative recall, sparse block routing, and formal S^3 error bounds.",
+      "description_zh": "亚线性 KV 压缩、O(1) 常数空间联想记忆、稀疏块路由与 S^3 球面方差形式化上界。",
+      "spearhead": true,
+      "target_metric": "2-bit KV r>=0.90 | O(1) recall>=0.88 | <=1% blocks recall>=0.85 | var<=0.25",
+      "sota_summary": "b1-kv-quant-2bit=0.9353024499264015; b1-o1-assoc-recall=0.983696080568901; b1-sparse-routing=1.0",
+      "task_ids": [
+        "b1-kv-quant-2bit",
+        "b1-o1-assoc-recall",
+        "b1-sparse-routing",
+        "b1-theory-error-bound",
+        "b1-theory-error-bound-lean"
+      ],
+      "progress_pct": 100.0
+    },
+    {
+      "id": "B2",
+      "title": "Continual Learning Without Catastrophic Forgetting",
+      "title_zh": "无灾难性遗忘的持续学习",
+      "description": "Bounded-memory online task adaptation across sequential distributions without forgetting prior skills.",
+      "description_zh": "在严格受限辅助记忆与更新步数下的跨任务持续适应。",
+      "spearhead": false,
+      "target_metric": "continual_score >= 0.80 within <=42,112 B & <=40 steps/task",
+      "sota_summary": "b2-continual-update=0.8625",
+      "task_ids": [
+        "b2-continual-update"
+      ],
+      "progress_pct": 100.0
+    },
+    {
+      "id": "B3",
+      "title": "Deep Multi-Step Reasoning Loop",
+      "title_zh": "深层多步推理循环",
+      "description": "Long-horizon discrete algorithmic reasoning within bounded host step_oracle iterations.",
+      "description_zh": "受限 step_oracle 步数预算下的长程离散推理求解。",
+      "spearhead": false,
+      "target_metric": "solve_rate >= 0.90 within <=48 step_oracle iters",
+      "sota_summary": "b3-deep-reasoning-loop=1.0",
+      "task_ids": [
+        "b3-deep-reasoning-loop"
+      ],
+      "progress_pct": 100.0
+    },
+    {
+      "id": "B4",
+      "title": "Sample-Efficient Optimization",
+      "title_zh": "高样本效率优化器",
+      "description": "Ill-conditioned non-convex optimization under an exact 80-call gradient oracle cap.",
+      "description_zh": "严格 80 次梯度预言机调用上限下的病态非凸优化。",
+      "spearhead": false,
+      "target_metric": "worst_rel_gap <= 1e-4 within <=80 grad_oracle calls",
+      "sota_summary": "b4-sample-efficient-opt=2.993406803640723e-08",
+      "task_ids": [
+        "b4-sample-efficient-opt"
+      ],
+      "progress_pct": 100.0
+    },
+    {
+      "id": "B5",
+      "title": "64x Length Extrapolation",
+      "title_zh": "64倍长度外推",
+      "description": "Fit sequence models on L<=16 and generalize up to L=1024 within a 32 KB parameter budget.",
+      "description_zh": "在 L<=16 上拟合并在 32 KB 参数预算内零衰减外推至 L=1024。",
+      "spearhead": false,
+      "target_metric": "min_extrap_accuracy >= 0.95 up to L=1024",
+      "sota_summary": "b5-length-extrapolation=1.0",
+      "task_ids": [
+        "b5-length-extrapolation"
+      ],
+      "progress_pct": 100.0
+    },
+    {
+      "id": "B6",
+      "title": "Exact Low-Rank Matrix Multiplication Tensors",
+      "title_zh": "精确低秩矩阵乘法张量分解",
+      "description": "Exact rational bilinear decompositions for <3,3,3>, <3,4,5>, and <4,4,4> matrix multiplication.",
+      "description_zh": "<3,3,3>、<3,4,5> 与 <4,4,4> 矩阵乘法的零误差有理数低秩分解。",
+      "spearhead": false,
+      "target_metric": "total_rank <= 120 exact rational",
+      "sota_summary": "b6-low-rank-tensor=119.0",
+      "task_ids": [
+        "b6-low-rank-tensor"
+      ],
+      "progress_pct": 100.0
+    }
+  ]
+}

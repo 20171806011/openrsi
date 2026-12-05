@@ -1,0 +1,32 @@
+{
+  "artifact_addr": "[[rsi:b1-o1-assoc-recall:0001]]",
+  "task_id": "b1-o1-assoc-recall",
+  "submission_id": "day1-b1-o1-assoc-recall-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "3587a1f236c4b8e5f45c8a4c30149b4a1f9ad4807b5a1a6cc152c9e8ad8211b7",
+  "spec_sha256": "00f0dcfa0d4c581923ce36c88fbb2c92ef3cb64cd45ba6a55c0facc499728d8c",
+  "verdict_sha256": "d1d1e6c1b9836c73c9530a48a8d06a91c80afad3558e54e2d03011d8b160312e",
+  "primary_score": 0.983696080568901,
+  "metrics": {
+    "cos_public": 0.983696080568901,
+    "cos_anticheat": 0.9840857169450377,
+    "top1_acc": 1.0,
+    "max_state_bytes": 49164
+  },
+  "registry_path": "registry/artifacts/b1-o1-assoc-recall/rsi-b1-o1-assoc-recall-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "bytes": 49164,
+    "runtime_ms": 4531.999999999243,
+    "peak_rss_bytes": 80220160
+  },
+  "seed_commitment": "d502afa81241bac7a0f0e4aa44457c00021e4ea0ca38d42767c0afb793f4ccd5",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine Salience-Gated RLS Fast-Weight Memory baseline for b1-o1-assoc-recall.\"\"\"\n\nimport struct\nimport numpy as np\n\n\ndef _pack_state(d_k: int, d_v: int, seen: int, s_mat: np.ndarray, p_mat: np.ndarray, c_bg: np.ndarray) -> bytes:\n    header = struct.pack(\"<III\", d_k, d_v, seen)\n    return (\n        header\n        + s_mat.astype(np.float32).tobytes()\n        + p_mat.astype(np.float32).tobytes()\n        + c_bg.astype(np.float32).tobytes()\n    )\n\n\ndef _unpack_state(state: bytes) -> tuple[int, int, int, np.ndarray, np.ndarray, np.ndarray]:\n    d_k, d_v, seen = struct.unpack(\"<III\", state[:12])\n    n_s = d_v * d_k * 4\n    n_p = d_k * d_k * 4\n    offset = 12\n    s_mat = np.frombuffer(state[offset : offset + n_s], dtype=np.float32).reshape(d_v, d_k).astype(np.float64)\n    offset += n_s\n    p_mat = np.frombuffer(state[offset : offset + n_p], dtype=np.float32).reshape(d_k, d_k).astype(np.float64)\n    offset += n_p\n    c_bg = np.frombuffer(state[offset : offset + n_p], dtype=np.float32).reshape(d_k, d_k).astype(np.float64)\n    return d_k, d_v, seen, s_mat, p_mat, c_bg\n\n\ndef init_state(d_k: int, d_v: int, seed: int) -> bytes:\n    s_mat = np.zeros((d_v, d_k), dtype=np.float32)\n    p_mat = np.eye(d_k, dtype=np.float32) * 100.0\n    c_bg = np.zeros((d_k, d_k), dtype=np.float32)\n    return _pack_state(d_k, d_v, 0, s_mat, p_mat, c_bg)\n\n\ndef update_chunk(state: bytes, keys: np.ndarray, values: np.ndarray) -> bytes:\n    d_k, d_v, seen, s_mat, p_mat, c_bg = _unpack_state(state)\n    k_f64 = keys.astype(np.float64)\n    v_f64 = values.astype(np.float64)\n    c_chunk = (k_f64.T @ k_f64) / float(max(1, k_f64.shape[0]))\n    if seen == 0:\n        c_bg = c_chunk\n    else:\n        c_bg = 0.85 * c_bg + 0.15 * c_chunk\n    c_inv = np.linalg.inv(c_bg + 5e-3 * np.eye(d_k))\n    lev = np.einsum(\"ni,ij,nj->n\", k_f64, c_inv, k_f64)\n    thr = max(35.0, 3.0 * float(np.median(lev)))\n    salient_idx = np.where(lev > thr)[0]\n    for idx in salient_idx:\n        k = k_f64[idx]\n        v = v_f64[idx]\n        pk = p_mat @ k\n        denom = 1.0 + float(k @ pk)\n        gain = pk / denom\n        err = v - (s_mat @ k)\n        s_mat += np.outer(err, gain)\n        p_mat -= np.outer(gain, pk)\n    return _pack_state(d_k, d_v, seen + 1, s_mat, p_mat, c_bg)\n\n\ndef query_state(state: bytes, queries: np.ndarray) -> np.ndarray:\n    _, _, _, s_mat, _, _ = _unpack_state(state)\n    pred = queries.astype(np.float64) @ s_mat.T\n    norms = np.linalg.norm(pred, axis=1, keepdims=True)\n    return (pred / np.maximum(norms, 1e-12)).astype(np.float32)\n"
+}

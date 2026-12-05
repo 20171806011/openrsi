@@ -1,0 +1,41 @@
+{
+  "submission_id": "day1-b3-deep-reasoning-loop-0001",
+  "task_id": "b3-deep-reasoning-loop",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "288ef09c264481ac48ea5e2b83a820b8f9b06cac0537aac43c230387d7fbbec0",
+  "artifact_addr": "[[rsi:b3-deep-reasoning-loop:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b3-deep-reasoning-loop-0001",
+    "task_id": "b3-deep-reasoning-loop",
+    "track": "track_b_python",
+    "code_sha256": "288ef09c264481ac48ea5e2b83a820b8f9b06cac0537aac43c230387d7fbbec0",
+    "spec_sha256": "2678ee7e9bb04f68a492a5e475db8d99858487bdd631aca7e218b75afd25e3f6",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 1.0,
+    "metrics": {
+      "solve_rate_public": 1.0,
+      "solve_rate_anticheat": 1.0,
+      "mean_steps": 32.4,
+      "max_steps": 41
+    },
+    "budget_report": {
+      "calls": 41,
+      "steps": 41,
+      "runtime_ms": 2188.000000001921,
+      "peak_rss_bytes": 75059200
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "7571a859ad181e275de0ce835e8db305a1409e6ffb71cc45d428e3a4dad5a04a",
+    "sanitized_diagnostics": "public_solve_rate=1.00, anti_cheat_solve_rate=1.00, mean_steps=32.40, max_steps=41",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:43.899361Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

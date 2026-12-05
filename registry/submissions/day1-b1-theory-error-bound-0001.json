@@ -1,0 +1,40 @@
+{
+  "submission_id": "day1-b1-theory-error-bound-0001",
+  "task_id": "b1-theory-error-bound",
+  "track": "track_a_exact",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "7d7fbcbe641da2780e4f2b84b968c26ab11c8033a15ac3f421c4d3ca1da0f246",
+  "artifact_addr": "[[rsi:b1-theory-error-bound:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b1-theory-error-bound-0001",
+    "task_id": "b1-theory-error-bound",
+    "track": "track_a_exact",
+    "code_sha256": "7d7fbcbe641da2780e4f2b84b968c26ab11c8033a15ac3f421c4d3ca1da0f246",
+    "spec_sha256": "bc8822b3fff2b2e0a73da99147980572dffebb6bf5e1ed16364879eb53f3330a",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 0.25,
+    "metrics": {
+      "k": 168,
+      "leaves": 7,
+      "max_depth": 5,
+      "certified_c2": 0.75,
+      "certified_variance": 0.25
+    },
+    "budget_report": {
+      "k": 168,
+      "runtime_ms": 14.999999999417923
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "879d6bb561d2629a453c1c080d88e1a1329063e13ab5671ba2a959bfabc586c7",
+    "sanitized_diagnostics": "Exact S^3 certificate verified: K=168, leaves=7, depth=5, c^2=3/4 (>= 3/4), variance=0.250000",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:06.050342Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

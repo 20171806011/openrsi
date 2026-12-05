@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://20171806011.github.io/openrsi/schemas/verdict.v1.schema.json",
+  "title": "OpenRSI Verification Result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "submission_id",
+    "task_id",
+    "track",
+    "code_sha256",
+    "spec_sha256",
+    "passed",
+    "failure_code",
+    "primary_score",
+    "metrics",
+    "budget_report",
+    "sandbox_tier",
+    "seed_commitment",
+    "sanitized_diagnostics",
+    "counterexample_sanitized",
+    "verified_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrsi.verdict.v1"
+    },
+    "submission_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._:-]+$"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "track": {
+      "type": "string",
+      "enum": ["track_b_python", "track_a_exact", "track_a_lean"]
+    },
+    "code_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "spec_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "passed": {
+      "type": "boolean"
+    },
+    "failure_code": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "SYNTAX_OR_AST_BAN",
+        "IMPORT_OR_AUDIT_VIOLATION",
+        "TIMEOUT",
+        "OOM",
+        "BUDGET_EXCEEDED",
+        "ACCURACY_BELOW_THRESHOLD",
+        "EXACT_MISMATCH",
+        "ANTI_CHEAT_FAIL",
+        "LEAN_SPEC_MISMATCH",
+        "LEAN_LEXICAL_BAN",
+        "LEAN_AXIOM_VIOLATION",
+        "SCHEMA_INVALID",
+        "INTERNAL_ERROR"
+      ]
+    },
+    "primary_score": {
+      "type": "number"
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "integer", "boolean"]
+      }
+    },
+    "budget_report": {
+      "type": "object",
+      "additionalProperties": {
+        "type": ["number", "integer"]
+      }
+    },
+    "sandbox_tier": {
+      "type": "string",
+      "enum": ["docker", "linux_unshare_seccomp", "subprocess_watchdog"]
+    },
+    "seed_commitment": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sanitized_diagnostics": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "counterexample_sanitized": {
+      "oneOf": [
+        {
+          "type": "object",
+          "maxProperties": 32
+        },
+        { "type": "null" }
+      ]
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "passed": { "const": true } },
+        "required": ["passed"]
+      },
+      "then": {
+        "properties": { "failure_code": { "const": "NONE" } }
+      }
+    },
+    {
+      "if": {
+        "properties": { "passed": { "const": false } },
+        "required": ["passed"]
+      },
+      "then": {
+        "properties": { "failure_code": { "not": { "const": "NONE" } } }
+      }
+    }
+  ]
+}

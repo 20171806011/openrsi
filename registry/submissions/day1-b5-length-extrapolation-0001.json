@@ -1,0 +1,41 @@
+{
+  "submission_id": "day1-b5-length-extrapolation-0001",
+  "task_id": "b5-length-extrapolation",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "9a48fd42c620c6a04c96fe7bbac4bfbf7c671e6117f1eb99641ba7a95f827f80",
+  "artifact_addr": "[[rsi:b5-length-extrapolation:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b5-length-extrapolation-0001",
+    "task_id": "b5-length-extrapolation",
+    "track": "track_b_python",
+    "code_sha256": "9a48fd42c620c6a04c96fe7bbac4bfbf7c671e6117f1eb99641ba7a95f827f80",
+    "spec_sha256": "246d798c58d91f6052777201ae8feaaf2ebdae87ca2595cf057d1459e47ea7a6",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 1.0,
+    "metrics": {
+      "acc_L16": 1.0,
+      "acc_L64": 1.0,
+      "acc_L256": 1.0,
+      "acc_L1024": 1.0,
+      "model_bytes": 256
+    },
+    "budget_report": {
+      "bytes": 256,
+      "runtime_ms": 5002.000000000407,
+      "peak_rss_bytes": 81797120
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "007a6cea581d5b896885aeac5a4ff381f7e19ae429043678b6af965b8948ce9a",
+    "sanitized_diagnostics": "public_min=1.0000, anti_cheat_min=1.0000, L1024=1.0000",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:51.962906Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

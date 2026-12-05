@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openrsi-backend"
+version = "0.1.0"
+description = "OpenRSI Portable Live Server (FastAPI + SQLite WAL + Background Verifier + SSE + Streamable HTTP MCP)"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.5",
+    "httpx>=0.27",
+    "sse-starlette>=2.1",
+    "PyJWT>=2.9",
+    "cryptography>=42.0",
+    "pkce>=1.0",
+    "itsdangerous>=2.2",
+    "mcp>=1.0",
+    "jsonschema>=4.20",
+    "openrsi-verifier>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+openrsi-backend = "openrsi_backend.main:cli_main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openrsi_backend*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

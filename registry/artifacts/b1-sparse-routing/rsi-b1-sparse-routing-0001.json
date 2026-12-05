@@ -1,0 +1,33 @@
+{
+  "artifact_addr": "[[rsi:b1-sparse-routing:0001]]",
+  "task_id": "b1-sparse-routing",
+  "submission_id": "day1-b1-sparse-routing-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "35a05c50f387c7559d9a7f6a085b0dcccde86f55f350b99d1012cb1ae627835f",
+  "spec_sha256": "1f58b293f8ea319d779951bb129d886a65ce10ccf4164dfb2f2192d4df1615c6",
+  "verdict_sha256": "a1cf4bcce8dba1cee6ba33cea5e36ba9f8111b7121db5a92b1f65dd9a7b65dd3",
+  "primary_score": 1.0,
+  "metrics": {
+    "recall_public": 1.0,
+    "recall_anticheat": 1.0,
+    "index_bytes": 136012,
+    "k_budget": 20
+  },
+  "registry_path": "registry/artifacts/b1-sparse-routing/rsi-b1-sparse-routing-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "bytes": 136012,
+    "calls": 20,
+    "runtime_ms": 4888.999999999214,
+    "peak_rss_bytes": 104968192
+  },
+  "seed_commitment": "7049123e054ca32848d1978ce6b5fdc9f14255a16df0b7d2682acaaa49307ff6",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine Quest 4-bit bounding-box baseline for b1-sparse-routing.\"\"\"\n\nimport struct\nimport numpy as np\n\n\ndef build_index(blocks: np.ndarray) -> bytes:\n    n_blocks, _, d = blocks.shape\n    mn = blocks.min(axis=1).astype(np.float32)\n    mx = blocks.max(axis=1).astype(np.float32)\n    offset = mn.min(axis=1)\n    scale = np.maximum((mx.max(axis=1) - offset) / 15.0, 1e-6)\n    offset_f16 = offset.astype(np.float16)\n    scale_f16 = scale.astype(np.float16)\n    off = offset_f16.astype(np.float32)[:, None]\n    sc = np.maximum(scale_f16.astype(np.float32)[:, None], 1e-6)\n    q_mn = np.clip(np.floor((mn - off) / sc), 0, 15).astype(np.uint8)\n    q_mx = np.clip(np.ceil((mx - off) / sc), 0, 15).astype(np.uint8)\n    packed = ((q_mn << 4) | q_mx).astype(np.uint8)\n    header = struct.pack(\"<III\", n_blocks, d, 0)\n    return header + offset_f16.tobytes() + scale_f16.tobytes() + packed.tobytes()\n\n\ndef select_blocks(index: bytes, query: np.ndarray, k_budget: int) -> list[int]:\n    n_blocks, d, _ = struct.unpack(\"<III\", index[:12])\n    pos = 12\n    n_f16 = n_blocks * 2\n    offset = np.frombuffer(index[pos : pos + n_f16], dtype=np.float16).astype(np.float32)[:, None]\n    pos += n_f16\n    scale = np.frombuffer(index[pos : pos + n_f16], dtype=np.float16).astype(np.float32)[:, None]\n    pos += n_f16\n    packed = np.frombuffer(index[pos : pos + n_blocks * d], dtype=np.uint8).reshape(n_blocks, d)\n    mn_hat = offset + ((packed >> 4) & 0x0F).astype(np.float32) * scale\n    mx_hat = offset + (packed & 0x0F).astype(np.float32) * scale\n    q = query.astype(np.float32)[None, :]\n    scores = np.sum(np.maximum(mn_hat * q, mx_hat * q), axis=1)\n    top_idx = np.argsort(scores)[-k_budget:][::-1]\n    return [int(x) for x in top_idx.tolist()]\n"
+}

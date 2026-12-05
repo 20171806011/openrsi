@@ -1,0 +1,37 @@
+{
+  "submission_id": "day1-b1-theory-error-bound-lean-0001",
+  "task_id": "b1-theory-error-bound-lean",
+  "track": "track_a_lean",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "abdfbf6f8d3ee9d550bbcbc6d4527adb284b99a336c00a93d4826191386abcf1",
+  "artifact_addr": "[[rsi:b1-theory-error-bound-lean:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b1-theory-error-bound-lean-0001",
+    "task_id": "b1-theory-error-bound-lean",
+    "track": "track_a_lean",
+    "code_sha256": "abdfbf6f8d3ee9d550bbcbc6d4527adb284b99a336c00a93d4826191386abcf1",
+    "spec_sha256": "8dc220a93a93c08c28520cdfca847d3737a4465c98b4e27575e19e905f6b91a9",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 0.25,
+    "metrics": {
+      "axiom_count": 3,
+      "zero_sorry": true
+    },
+    "budget_report": {
+      "k": 256,
+      "runtime_ms": 6577.999999997701
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "ba9316a0189f0d85e42be992cd7206475f8d9ebafe2349f0ada8af641ac1e15d",
+    "sanitized_diagnostics": "Lean 4 proof verified (axioms=['propext', 'Classical.choice', 'Quot.sound'])",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:12.642307Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

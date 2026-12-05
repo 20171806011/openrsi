@@ -1,0 +1,33 @@
+name: "[CRITIQUE] Track C Adversarial Critique & Falsification"
+description: "Challenge a verified [[rsi:...]] artifact with a counterexample, budget violation, non-determinism, or proof gap."
+title: "[CRITIQUE] "
+labels: ["openrsi:critique"]
+body:
+  - type: input
+    id: target_artifact_addr
+    attributes:
+      label: Target Artifact Address
+      description: Immutable artifact address to challenge (e.g. `[[rsi:b1-kv-quant-2bit:0001]]`).
+      placeholder: "[[rsi:b1-kv-quant-2bit:0001]]"
+    validations:
+      required: true
+  - type: dropdown
+    id: claim_type
+    attributes:
+      label: Claim Type
+      description: Category of falsification evidence.
+      options:
+        - counterexample
+        - budget_violation
+        - non_determinism
+        - proof_gap
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: evidence_payload
+    attributes:
+      label: Evidence Payload
+      description: Provide reproducible counterexample inputs, deterministic replay mismatch, or formal proof gap details.
+    validations:
+      required: true

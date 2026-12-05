@@ -1,0 +1,227 @@
+{
+  "schema_version": "openrsi.artifacts.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "artifacts": [
+    {
+      "artifact_addr": "[[rsi:b1-kv-quant-2bit:0001]]",
+      "task_id": "b1-kv-quant-2bit",
+      "submission_id": "day1-b1-kv-quant-2bit-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "4e989ec5006fd686374f26e60b3acf2eb9e274a5c443790b8b2ba76d606346eb",
+      "spec_sha256": "532f117cd51fbf8057b042a9c6c1cf21b14450d22f8a4cf69cd930cb6628c173",
+      "verdict_sha256": "edff56821770524cc467da84ce9352c3890274a5b0bcb34e7d69569bfa47a575",
+      "primary_score": 0.9353024499264015,
+      "metrics": {
+        "pearson_r_public": 0.9353024499264015,
+        "pearson_r_anticheat": 0.9359071635004743,
+        "top5_recall": 0.890625,
+        "kl_div": 0.11729748902548337,
+        "payload_bytes_2048": 65548
+      },
+      "registry_path": "registry/artifacts/b1-kv-quant-2bit/rsi-b1-kv-quant-2bit-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b1-o1-assoc-recall:0001]]",
+      "task_id": "b1-o1-assoc-recall",
+      "submission_id": "day1-b1-o1-assoc-recall-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "3587a1f236c4b8e5f45c8a4c30149b4a1f9ad4807b5a1a6cc152c9e8ad8211b7",
+      "spec_sha256": "00f0dcfa0d4c581923ce36c88fbb2c92ef3cb64cd45ba6a55c0facc499728d8c",
+      "verdict_sha256": "d1d1e6c1b9836c73c9530a48a8d06a91c80afad3558e54e2d03011d8b160312e",
+      "primary_score": 0.983696080568901,
+      "metrics": {
+        "cos_public": 0.983696080568901,
+        "cos_anticheat": 0.9840857169450377,
+        "top1_acc": 1.0,
+        "max_state_bytes": 49164
+      },
+      "registry_path": "registry/artifacts/b1-o1-assoc-recall/rsi-b1-o1-assoc-recall-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b1-sparse-routing:0001]]",
+      "task_id": "b1-sparse-routing",
+      "submission_id": "day1-b1-sparse-routing-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "35a05c50f387c7559d9a7f6a085b0dcccde86f55f350b99d1012cb1ae627835f",
+      "spec_sha256": "1f58b293f8ea319d779951bb129d886a65ce10ccf4164dfb2f2192d4df1615c6",
+      "verdict_sha256": "a1cf4bcce8dba1cee6ba33cea5e36ba9f8111b7121db5a92b1f65dd9a7b65dd3",
+      "primary_score": 1.0,
+      "metrics": {
+        "recall_public": 1.0,
+        "recall_anticheat": 1.0,
+        "index_bytes": 136012,
+        "k_budget": 20
+      },
+      "registry_path": "registry/artifacts/b1-sparse-routing/rsi-b1-sparse-routing-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b1-theory-error-bound:0001]]",
+      "task_id": "b1-theory-error-bound",
+      "submission_id": "day1-b1-theory-error-bound-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "7d7fbcbe641da2780e4f2b84b968c26ab11c8033a15ac3f421c4d3ca1da0f246",
+      "spec_sha256": "bc8822b3fff2b2e0a73da99147980572dffebb6bf5e1ed16364879eb53f3330a",
+      "verdict_sha256": "a41df0ab28adaee3c24af7af092042a9a938e7b63a0f5a25ff2b461a508490b6",
+      "primary_score": 0.25,
+      "metrics": {
+        "k": 168,
+        "leaves": 7,
+        "max_depth": 5,
+        "certified_c2": 0.75,
+        "certified_variance": 0.25
+      },
+      "registry_path": "registry/artifacts/b1-theory-error-bound/rsi-b1-theory-error-bound-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b1-theory-error-bound-lean:0001]]",
+      "task_id": "b1-theory-error-bound-lean",
+      "submission_id": "day1-b1-theory-error-bound-lean-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "abdfbf6f8d3ee9d550bbcbc6d4527adb284b99a336c00a93d4826191386abcf1",
+      "spec_sha256": "8dc220a93a93c08c28520cdfca847d3737a4465c98b4e27575e19e905f6b91a9",
+      "verdict_sha256": "59b2dcd55a6dbf8f474ae3b90e1f4b5a7c3dcf319c31248f7dbe121d37a49dd7",
+      "primary_score": 0.25,
+      "metrics": {
+        "axiom_count": 3,
+        "zero_sorry": true
+      },
+      "registry_path": "registry/artifacts/b1-theory-error-bound-lean/rsi-b1-theory-error-bound-lean-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b2-continual-update:0001]]",
+      "task_id": "b2-continual-update",
+      "submission_id": "day1-b2-continual-update-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "70810c4ec0b402cc4a3f65af3cb9ccb2ad087f5f4e923f48b898d943fe7e72dc",
+      "spec_sha256": "8da0b0d7ffa944965b472778853687f117789e2c24dde34c9eeb5cedc72d6548",
+      "verdict_sha256": "c3d155cdbbe35d05f5ae875734ab28c50724e23f7adde4794c6d9f7948cfa54d",
+      "primary_score": 0.8625,
+      "metrics": {
+        "avg_accuracy": 0.882,
+        "backward_forgetting": 0.019500000000000017,
+        "max_aux_bytes": 16384
+      },
+      "registry_path": "registry/artifacts/b2-continual-update/rsi-b2-continual-update-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b3-deep-reasoning-loop:0001]]",
+      "task_id": "b3-deep-reasoning-loop",
+      "submission_id": "day1-b3-deep-reasoning-loop-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "288ef09c264481ac48ea5e2b83a820b8f9b06cac0537aac43c230387d7fbbec0",
+      "spec_sha256": "2678ee7e9bb04f68a492a5e475db8d99858487bdd631aca7e218b75afd25e3f6",
+      "verdict_sha256": "744762fe9287550ba6540dd9cc9b01eb5cf4f278140f0c001607940bffd4f1d9",
+      "primary_score": 1.0,
+      "metrics": {
+        "solve_rate_public": 1.0,
+        "solve_rate_anticheat": 1.0,
+        "mean_steps": 32.4,
+        "max_steps": 41
+      },
+      "registry_path": "registry/artifacts/b3-deep-reasoning-loop/rsi-b3-deep-reasoning-loop-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+      "task_id": "b4-sample-efficient-opt",
+      "submission_id": "day1-b4-sample-efficient-opt-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "58263f3af830da7684a59110aa2ec9aabff19d4adcc3a1a4e853328caac04111",
+      "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+      "verdict_sha256": "961e9245da97d8483c6a2de5800f2c066d192f22a572b0738f36d03301393532",
+      "primary_score": 2.993406803640723e-08,
+      "metrics": {
+        "rel_gap_public": 1.9704886299150888e-08,
+        "rel_gap_anticheat": 2.993406803640723e-08,
+        "calls_used": 80
+      },
+      "registry_path": "registry/artifacts/b4-sample-efficient-opt/rsi-b4-sample-efficient-opt-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b5-length-extrapolation:0001]]",
+      "task_id": "b5-length-extrapolation",
+      "submission_id": "day1-b5-length-extrapolation-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "9a48fd42c620c6a04c96fe7bbac4bfbf7c671e6117f1eb99641ba7a95f827f80",
+      "spec_sha256": "246d798c58d91f6052777201ae8feaaf2ebdae87ca2595cf057d1459e47ea7a6",
+      "verdict_sha256": "e8e41ea4d6d299add87ff8b9da4bd97dccb335cde659af39ef1a22d2606f328a",
+      "primary_score": 1.0,
+      "metrics": {
+        "acc_L16": 1.0,
+        "acc_L64": 1.0,
+        "acc_L256": 1.0,
+        "acc_L1024": 1.0,
+        "model_bytes": 256
+      },
+      "registry_path": "registry/artifacts/b5-length-extrapolation/rsi-b5-length-extrapolation-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b6-low-rank-tensor:0001]]",
+      "task_id": "b6-low-rank-tensor",
+      "submission_id": "day1-b6-low-rank-tensor-0001",
+      "contributor_id": 0,
+      "contributor_login": "openrsi-baseline",
+      "parent_addr": null,
+      "code_sha256": "7d60857edfc5d3651fb15387f8739c3030232ad3751c245fee684e0711b189c4",
+      "spec_sha256": "1a44b60721cf06d7f4a3313c2698f55b877541a9936fd5f8ba97bedd727d43ea",
+      "verdict_sha256": "bcad0bf5e2fec5a49bece289e36fe11cea8d8b656c895006c787b8f5ea7b0e20",
+      "primary_score": 119.0,
+      "metrics": {
+        "rank_333": 23,
+        "rank_345": 47,
+        "rank_444": 49,
+        "total_rank": 119,
+        "entries_checked": 8425,
+        "exact_mismatches": 0
+      },
+      "registry_path": "registry/artifacts/b6-low-rank-tensor/rsi-b6-low-rank-tensor-0001.json",
+      "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    }
+  ]
+}

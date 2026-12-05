@@ -1,0 +1,41 @@
+{
+  "submission_id": "day1-b1-kv-quant-2bit-0001",
+  "task_id": "b1-kv-quant-2bit",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "4e989ec5006fd686374f26e60b3acf2eb9e274a5c443790b8b2ba76d606346eb",
+  "artifact_addr": "[[rsi:b1-kv-quant-2bit:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b1-kv-quant-2bit-0001",
+    "task_id": "b1-kv-quant-2bit",
+    "track": "track_b_python",
+    "code_sha256": "4e989ec5006fd686374f26e60b3acf2eb9e274a5c443790b8b2ba76d606346eb",
+    "spec_sha256": "532f117cd51fbf8057b042a9c6c1cf21b14450d22f8a4cf69cd930cb6628c173",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 0.9353024499264015,
+    "metrics": {
+      "pearson_r_public": 0.9353024499264015,
+      "pearson_r_anticheat": 0.9359071635004743,
+      "top5_recall": 0.890625,
+      "kl_div": 0.11729748902548337,
+      "payload_bytes_2048": 65548
+    },
+    "budget_report": {
+      "bytes": 65548,
+      "runtime_ms": 4172.000000002299,
+      "peak_rss_bytes": 81326080
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "0dc49032c3096c2ddec92bf3fb25d4c8c153933e7b56312949c640d6c056935f",
+    "sanitized_diagnostics": "public(r=0.9353, top5=0.8906, kl=0.0979); anti_cheat(r=0.9359, top5=0.8969, kl=0.1173)",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:09:55.788810Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

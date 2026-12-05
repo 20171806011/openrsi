@@ -1,0 +1,31 @@
+{
+  "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+  "task_id": "b4-sample-efficient-opt",
+  "submission_id": "day1-b4-sample-efficient-opt-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "58263f3af830da7684a59110aa2ec9aabff19d4adcc3a1a4e853328caac04111",
+  "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+  "verdict_sha256": "961e9245da97d8483c6a2de5800f2c066d192f22a572b0738f36d03301393532",
+  "primary_score": 2.993406803640723e-08,
+  "metrics": {
+    "rel_gap_public": 1.9704886299150888e-08,
+    "rel_gap_anticheat": 2.993406803640723e-08,
+    "calls_used": 80
+  },
+  "registry_path": "registry/artifacts/b4-sample-efficient-opt/rsi-b4-sample-efficient-opt-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "calls": 80,
+    "runtime_ms": 2610.00000000422,
+    "peak_rss_bytes": 75407360
+  },
+  "seed_commitment": "72b6c959368e621c18fe2c480ad441be607e241bd9f41b3dfeef29bd3f3004ef",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine L-BFGS (m=10) baseline for b4-sample-efficient-opt.\"\"\"\n\nimport numpy as np\n\n\ndef optimize(dim: int, x0: np.ndarray, grad_oracle, max_calls: int = 80) -> np.ndarray:\n    m_hist = 10\n    x = np.asarray(x0, dtype=np.float64).copy()\n    calls = 0\n\n    f, g = grad_oracle(x)\n    calls += 1\n    g = np.asarray(g, dtype=np.float64)\n\n    best_x = x.copy()\n    best_f = float(f)\n\n    s_hist: list[np.ndarray] = []\n    y_hist: list[np.ndarray] = []\n    rho_hist: list[float] = []\n    gamma = 1.0 / max(1.0, float(np.linalg.norm(g)))\n\n    while calls < max_calls:\n        g_norm = float(np.linalg.norm(g))\n        if g_norm < 1e-10:\n            break\n\n        # Two-loop L-BFGS direction\n        q = g.copy()\n        alphas: list[float] = [0.0] * len(s_hist)\n        for i in range(len(s_hist) - 1, -1, -1):\n            a = rho_hist[i] * float(np.dot(s_hist[i], q))\n            alphas[i] = a\n            q = q - a * y_hist[i]\n        r = gamma * q\n        for i in range(len(s_hist)):\n            b = rho_hist[i] * float(np.dot(y_hist[i], r))\n            r = r + s_hist[i] * (alphas[i] - b)\n        p = -r\n        if float(np.dot(g, p)) >= 0.0:\n            p = -g\n\n        # Armijo backtracking line search\n        slope = float(np.dot(g, p))\n        alpha = 1.0\n        accepted = False\n        f_new = f\n        g_new = g\n        x_new = x\n        for _ in range(20):\n            if calls >= max_calls:\n                break\n            cand_x = x + alpha * p\n            f_cand, g_cand = grad_oracle(cand_x)\n            calls += 1\n            g_cand_arr = np.asarray(g_cand, dtype=np.float64)\n            if f_cand < best_f:\n                best_f = float(f_cand)\n                best_x = cand_x.copy()\n            if f_cand <= f + 1e-4 * alpha * slope:\n                x_new = cand_x\n                f_new = float(f_cand)\n                g_new = g_cand_arr\n                accepted = True\n                break\n            alpha *= 0.5\n\n        if not accepted:\n            break\n\n        s = x_new - x\n        y = g_new - g\n        ys = float(np.dot(y, s))\n        sn = float(np.linalg.norm(s))\n        yn = float(np.linalg.norm(y))\n        if ys > 1e-12 * sn * yn:\n            if len(s_hist) >= m_hist:\n                s_hist.pop(0)\n                y_hist.pop(0)\n                rho_hist.pop(0)\n            s_hist.append(s)\n            y_hist.append(y)\n            rho_hist.append(1.0 / ys)\n            yy = float(np.dot(y, y))\n            if yy > 1e-18:\n                gamma = ys / yy\n\n        x = x_new\n        f = f_new\n        g = g_new\n\n    return best_x\n"
+}

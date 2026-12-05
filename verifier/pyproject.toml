@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openrsi-verifier"
+version = "0.1.0"
+description = "OpenRSI multi-track deterministic verification kernel"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=1.26,<3.0",
+    "scipy>=1.13,<2.0",
+    "pydantic>=2.10,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "jsonschema>=4.20",
+]
+
+[project.scripts]
+openrsi-verifier = "openrsi_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["openrsi_verifier*"]
+
+[tool.setuptools.package-data]
+openrsi_verifier = [
+    "specs/**/*.lean",
+    "specs/**/*.sha256",
+    "baselines/*.json",
+    "baselines/*.lean",
+    "baselines/*.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

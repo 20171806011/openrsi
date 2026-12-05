@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://20171806011.github.io/openrsi/schemas/config.schema.json",
+  "title": "OpenRSI Portal Runtime Configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repo_owner",
+    "repo_name",
+    "pages_url",
+    "live_api_url",
+    "health_timeout_ms",
+    "default_mode",
+    "cors_enabled"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "openrsi.config.v1"
+    },
+    "repo_owner": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "repo_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "pages_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "live_api_url": {
+      "type": "string",
+      "pattern": "^(|https?://.+)$"
+    },
+    "health_timeout_ms": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 30000
+    },
+    "default_mode": {
+      "type": "string",
+      "enum": ["github_native", "live"]
+    },
+    "cors_enabled": {
+      "type": "boolean"
+    }
+  }
+}

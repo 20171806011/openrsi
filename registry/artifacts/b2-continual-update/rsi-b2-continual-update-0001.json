@@ -1,0 +1,32 @@
+{
+  "artifact_addr": "[[rsi:b2-continual-update:0001]]",
+  "task_id": "b2-continual-update",
+  "submission_id": "day1-b2-continual-update-0001",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "parent_addr": null,
+  "code_sha256": "70810c4ec0b402cc4a3f65af3cb9ccb2ad087f5f4e923f48b898d943fe7e72dc",
+  "spec_sha256": "8da0b0d7ffa944965b472778853687f117789e2c24dde34c9eeb5cedc72d6548",
+  "verdict_sha256": "c3d155cdbbe35d05f5ae875734ab28c50724e23f7adde4794c6d9f7948cfa54d",
+  "primary_score": 0.8625,
+  "metrics": {
+    "avg_accuracy": 0.882,
+    "backward_forgetting": 0.019500000000000017,
+    "max_aux_bytes": 16384
+  },
+  "registry_path": "registry/artifacts/b2-continual-update/rsi-b2-continual-update-0001.json",
+  "created_at": "2026-12-03T19:09:51Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "local_cli",
+  "budget_report": {
+    "bytes": 16384,
+    "calls": 40,
+    "runtime_ms": 27004.00000000809,
+    "peak_rss_bytes": 77631488
+  },
+  "seed_commitment": "93d8f41ee41724c61509d36cf046432ab114008083ed2dbd240e526a217e41c7",
+  "sandbox_tier": "subprocess_watchdog",
+  "code": "\"\"\"Genuine RLS continual learner baseline for b2-continual-update.\"\"\"\n\nimport numpy as np\n\n\ndef init_learner(d_in: int, d_out: int, seed: int) -> tuple[bytes, bytes]:\n    w = np.zeros((d_in, d_out), dtype=np.float32)\n    p = np.eye(d_in, dtype=np.float32) * 100.0\n    return w.tobytes(), p.tobytes()\n\n\ndef adapt_task(weights: bytes, aux: bytes, task_oracle) -> tuple[bytes, bytes]:\n    d_in = 64\n    d_out = 4\n    w = np.frombuffer(weights, dtype=np.float32).reshape(d_in, d_out).astype(np.float64)\n    p = np.frombuffer(aux, dtype=np.float32).reshape(d_in, d_in).astype(np.float64)\n\n    for _ in range(40):\n        x_b, y_b = task_oracle()\n        x = x_b.astype(np.float64)\n        y_oh = np.eye(d_out, dtype=np.float64)[y_b]\n        px = p @ x.T\n        bs = x.shape[0]\n        s_inv = np.linalg.inv(np.eye(bs, dtype=np.float64) + x @ px)\n        gain = px @ s_inv\n        w += gain @ (y_oh - x @ w)\n        p -= gain @ px.T\n        p = 0.5 * (p + p.T)\n\n    return w.astype(np.float32).tobytes(), p.astype(np.float32).tobytes()\n\n\ndef predict_task(weights: bytes, x: np.ndarray) -> np.ndarray:\n    w = np.frombuffer(weights, dtype=np.float32).reshape(64, 4)\n    logits = x.astype(np.float32) @ w\n    return np.argmax(logits, axis=1).astype(np.int64)\n"
+}

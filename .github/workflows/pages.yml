@@ -1,0 +1,83 @@
+name: Deploy OpenRSI Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "registry/**"
+      - "schemas/**"
+      - "frontend/**"
+      - "config.json"
+      - "join.txt"
+      - ".github/workflows/pages.yml"
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  pages: write
+  id-token: write
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node 22 (if frontend present)
+        if: ${{ hashFiles('frontend/package.json') != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build SPA or pre-M4 static fallback
+        run: |
+          mkdir -p _site
+          if [ -f frontend/package.json ]; then
+            cd frontend
+            npm ci
+            npm run build
+            cd ..
+            cp -r frontend/dist/* _site/
+          else
+            cat > _site/index.html << 'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>OpenRSI Static API & Portal</title></head>
+          <body>
+            <h1>OpenRSI Permanent Ledger</h1>
+            <p>Static API: <a href="./data/status.json">data/status.json</a> | <a href="./data/tasks.json">data/tasks.json</a> | <a href="./config.json">config.json</a> | <a href="./join.txt">join.txt</a></p>
+          </body>
+          </html>
+          EOF
+          fi
+
+      - name: Assemble static ledger, registry, schemas, config, and join.txt
+        run: |
+          mkdir -p _site/data _site/registry _site/schemas
+          cp -r data/* _site/data/
+          cp -r registry/* _site/registry/
+          cp -r schemas/* _site/schemas/
+          cp config.json _site/config.json
+          cp join.txt _site/join.txt
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

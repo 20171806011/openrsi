@@ -1,0 +1,189 @@
+name: OpenRSI Verify Submission
+
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+  pull_request:
+    branches: [main]
+    paths:
+      - "submissions/**"
+  workflow_dispatch:
+
+jobs:
+  parse_and_route:
+    if: ${{ github.event.sender.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      should_verify: ${{ steps.route.outputs.should_verify }}
+      task_id: ${{ steps.route.outputs.task_id }}
+      track: ${{ steps.route.outputs.track }}
+      submission_id: ${{ steps.route.outputs.submission_id }}
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier models
+        run: pip install --no-cache-dir ./verifier jsonschema
+
+      - name: Parse event and build SubmissionEnvelope
+        id: route
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUTF8: "1"
+        run: python scripts/ci/parse_and_route.py --out submission_envelope.json --exclude-track track_a_lean
+
+      - name: Upload submission envelope
+        if: ${{ steps.route.outputs.should_verify == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: submission-envelope
+          path: submission_envelope.json
+          retention-days: 1
+
+  sandbox_verify:
+    needs: parse_and_route
+    if: ${{ needs.parse_and_route.outputs.should_verify == 'true' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Clone public trusted main without token
+        run: git clone --depth 1 --branch main "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" .
+
+      - name: Download submission envelope
+        uses: actions/download-artifact@v4
+        with:
+          name: submission-envelope
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenRSI verifier kernel
+        run: pip install --no-cache-dir ./verifier
+
+      - name: Build and smoke-test hardened Docker sandbox
+        run: |
+          docker build -t openrsi-sandbox:py312 -f verifier/docker/Dockerfile.sandbox verifier/docker
+          docker run --rm --network=none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=ALL --security-opt=no-new-privileges:true --pids-limit=32 --memory=512m --cpus=1.0 --user 65534:65534 openrsi-sandbox:py312 python -I -u -c "import numpy, scipy, pydantic; print('sandbox-ready')"
+
+      - name: Run deterministic sandbox verification
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          PYTHONHASHSEED: "0"
+          PYTHONUTF8: "1"
+        run: |
+          python -m openrsi_verifier.cli verify \
+            --envelope submission_envelope.json \
+            --out verdict.json \
+            --sandbox docker
+
+      - name: Upload strictly typed verdict
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdict
+          path: verdict.json
+          retention-days: 1
+
+  publish_verdict:
+    needs: [parse_and_route, sandbox_verify]
+    if: ${{ !cancelled() && needs.parse_and_route.outputs.should_verify == 'true' && needs.sandbox_verify.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false) }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: openrsi-ledger
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      ledger_changed: ${{ steps.publish.outputs.ledger_changed }}
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download submission envelope
+        uses: actions/download-artifact@v4
+        with:
+          name: submission-envelope
+
+      - name: Download verdict
+        uses: actions/download-artifact@v4
+        with:
+          name: verdict
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier and schema dependencies
+        run: pip install --no-cache-dir ./verifier jsonschema
+
+      - name: Validate verdict, update ledger, and post score card
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUTF8: "1"
+        run: python scripts/ci/publish_verdict.py --envelope submission_envelope.json --verdict verdict.json
+
+  report_fork_pr:
+    needs: [parse_and_route, sandbox_verify]
+    if: ${{ !cancelled() && needs.parse_and_route.outputs.should_verify == 'true' && needs.sandbox_verify.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.fork == true }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Clone public trusted main without token
+        run: git clone --depth 1 --branch main "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" .
+
+      - name: Download submission envelope
+        uses: actions/download-artifact@v4
+        with:
+          name: submission-envelope
+
+      - name: Download verdict
+        uses: actions/download-artifact@v4
+        with:
+          name: verdict
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install verifier models
+        run: pip install --no-cache-dir ./verifier jsonschema
+
+      - name: Write verdict summary for fork PR
+        env:
+          OPENRSI_DRY_RUN: "1"
+          PYTHONUTF8: "1"
+        run: python scripts/ci/publish_verdict.py --envelope submission_envelope.json --verdict verdict.json --summary-only
+
+  deploy_pages:
+    needs: publish_verdict
+    if: ${{ needs.publish_verdict.result == 'success' && needs.publish_verdict.outputs.ledger_changed == 'true' }}
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,49 @@
+name: OpenRSI Lease Janitor
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  lease_janitor:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: openrsi-ledger
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      ledger_changed: ${{ steps.janitor.outputs.ledger_changed }}
+    steps:
+      - name: Checkout trusted main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install schema dependencies
+        run: pip install --no-cache-dir jsonschema
+
+      - name: Expire stale leases and reopen tasks
+        id: janitor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONUTF8: "1"
+        run: python scripts/ci/lease_janitor.py
+
+  deploy_pages:
+    needs: lease_janitor
+    if: ${{ needs.lease_janitor.outputs.ledger_changed == 'true' }}
+    permissions:
+      pages: write
+      id-token: write
+      contents: read
+    uses: ./.github/workflows/pages.yml

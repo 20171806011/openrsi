@@ -1,0 +1,40 @@
+{
+  "submission_id": "day1-b2-continual-update-0001",
+  "task_id": "b2-continual-update",
+  "track": "track_b_python",
+  "contributor_id": 0,
+  "contributor_login": "openrsi-baseline",
+  "source_channel": "local_cli",
+  "issue_number": null,
+  "parent_artifact_addr": null,
+  "code_sha256": "70810c4ec0b402cc4a3f65af3cb9ccb2ad087f5f4e923f48b898d943fe7e72dc",
+  "artifact_addr": "[[rsi:b2-continual-update:0001]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "day1-b2-continual-update-0001",
+    "task_id": "b2-continual-update",
+    "track": "track_b_python",
+    "code_sha256": "70810c4ec0b402cc4a3f65af3cb9ccb2ad087f5f4e923f48b898d943fe7e72dc",
+    "spec_sha256": "8da0b0d7ffa944965b472778853687f117789e2c24dde34c9eeb5cedc72d6548",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 0.8625,
+    "metrics": {
+      "avg_accuracy": 0.882,
+      "backward_forgetting": 0.019500000000000017,
+      "max_aux_bytes": 16384
+    },
+    "budget_report": {
+      "bytes": 16384,
+      "calls": 40,
+      "runtime_ms": 27004.00000000809,
+      "peak_rss_bytes": 77631488
+    },
+    "sandbox_tier": "subprocess_watchdog",
+    "seed_commitment": "93d8f41ee41724c61509d36cf046432ab114008083ed2dbd240e526a217e41c7",
+    "sanitized_diagnostics": "public(acc=0.8820, forg=0.0195); anti_cheat(acc=0.8900, forg=0.0190)",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-03T19:10:41.545423Z"
+  },
+  "recorded_at": "2026-12-03T19:09:51Z"
+}

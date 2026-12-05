@@ -1,0 +1,423 @@
+{
+  "schema_version": "openrsi.tasks.v1",
+  "updated_at": "2026-12-03T19:09:51Z",
+  "tasks": [
+    {
+      "task_id": "b1-kv-quant-2bit",
+      "bottleneck_id": "B1",
+      "title": "2-Bit KV Cache Quantization (< 2.00 bpc + 256B)",
+      "title_zh": "2-Bit KV 缓存量化 (<= 2.00 bpc + 256B)",
+      "description": "Compress attention keys with heavy-tailed outlier channels into <= floor(2*N*d/8)+256 bytes in Process A and estimate query-key logits in isolated Process B.",
+      "description_zh": "在独立进程 A 中将含重尾离群通道的 Key 压缩至 <= floor(2*N*d/8)+256 字节，并在隔离进程 B 中估计 Query-Key 注意力对数几率。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": 33024,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "compress_keys",
+          "estimate_scores"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "pearson_r",
+        "direction": "max",
+        "pass_threshold": 0.9,
+        "sota_value": 0.9353024499264015
+      },
+      "spec_sha256": "532f117cd51fbf8057b042a9c6c1cf21b14450d22f8a4cf69cd930cb6628c173",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b1-o1-assoc-recall",
+      "bottleneck_id": "B1",
+      "title": "O(1)-Memory Streaming Associative Recall (<= 64 KB)",
+      "title_zh": "O(1) 常数内存流式联想召回 (<= 64 KB)",
+      "description": "Ingest 16,384 key-value pairs across 32 chunks in Process A while maintaining state <= 65,536 B after every chunk, then recall 40 planted needles in isolated Process B.",
+      "description_zh": "在进程 A 中分 32 块流式摄入 16,384 对键值，每步状态严格不超过 65,536 字节，并在隔离进程 B 中从压缩状态召回 40 个埋入的针向量。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 45.0,
+        "memory_mb": 512,
+        "max_bytes": 65536,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "init_state",
+          "update_chunk",
+          "query_state"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "needle_cosine_sim",
+        "direction": "max",
+        "pass_threshold": 0.88,
+        "sota_value": 0.983696080568901
+      },
+      "spec_sha256": "00f0dcfa0d4c581923ce36c88fbb2c92ef3cb64cd45ba6a55c0facc499728d8c",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b1-sparse-routing",
+      "bottleneck_id": "B1",
+      "title": "Sparse KV Block Routing (<= 1% blocks, <= 2.5% index)",
+      "title_zh": "稀疏 KV 块路由 (<= 1% 块选择, <= 2.5% 索引)",
+      "description": "Build a compressed routing index <= 2.5% of KV block bytes in Process A, then select <= 1% of blocks per query in Process B without access to raw blocks.",
+      "description_zh": "在进程 A 中构建不超过原 KV 块字节数 2.5% 的索引，并在无原始块访问权限的进程 B 中每次查询仅选择 <= 1% 的块。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": 204800,
+        "max_calls": 20,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "build_index",
+          "select_blocks"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "top5_key_recall",
+        "direction": "max",
+        "pass_threshold": 0.85,
+        "sota_value": 1.0
+      },
+      "spec_sha256": "1f58b293f8ea319d779951bb129d886a65ce10ccf4164dfb2f2192d4df1615c6",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b1-theory-error-bound",
+      "bottleneck_id": "B1",
+      "title": "Exact Rational S^3 Polytope Variance Certificate (K <= 256)",
+      "title_zh": "有理数 S^3 多面体覆盖方差证书 (K <= 256)",
+      "description": "Provide an exact rational codebook of K <= 256 unit vectors on S^3 and a Farkas-certified cone partition tree proving worst-case directional variance 1 - c^2 <= 0.25.",
+      "description_zh": "给出包含 K <= 256 个 S^3 有理单位向量的码本及 Farkas 对偶锥剖分树，以零误差有理算术严格证明方向残差方差 1 - c^2 <= 0.25。",
+      "track": "track_a_exact",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": null,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": 256
+      },
+      "api_signature": {
+        "functions": [
+          "openrsi.s3_certificate.v1"
+        ],
+        "entrypoint_module": "certificate.json"
+      },
+      "metrics": {
+        "primary_metric": "certified_variance",
+        "direction": "min",
+        "pass_threshold": 0.25,
+        "sota_value": 0.25
+      },
+      "spec_sha256": "bc8822b3fff2b2e0a73da99147980572dffebb6bf5e1ed16364879eb53f3330a",
+      "companion_task_id": "b1-theory-error-bound-lean",
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b1-theory-error-bound-lean",
+      "bottleneck_id": "B1",
+      "title": "Formal Lean 4 Proof: S^3 Polytope Variance Bound (Zero-Mathlib)",
+      "title_zh": "Lean 4 形式化证明：S^3 多面体方差上界（零 Mathlib）",
+      "description": "Submit a zero-Mathlib Lean v4.36.0 Submission.lean proving OpenRSI.B1Theory.target_prop against the SHA-256 locked Spec.lean.",
+      "description_zh": "提交零 Mathlib 依赖的 Lean v4.36.0 证明文件 Submission.lean，基于 SHA-256 锁定的 Spec.lean 证明 OpenRSI.B1Theory.target_prop。",
+      "track": "track_a_lean",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 150.0,
+        "memory_mb": 512,
+        "max_bytes": null,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": 256
+      },
+      "api_signature": {
+        "functions": [
+          "OpenRSI.B1Theory.Solution.main_theorem"
+        ],
+        "entrypoint_module": "Submission.lean"
+      },
+      "metrics": {
+        "primary_metric": "certified_variance",
+        "direction": "min",
+        "pass_threshold": 0.25,
+        "sota_value": 0.25
+      },
+      "spec_sha256": "8dc220a93a93c08c28520cdfca847d3737a4465c98b4e27575e19e905f6b91a9",
+      "companion_task_id": "b1-theory-error-bound",
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b2-continual-update",
+      "bottleneck_id": "B2",
+      "title": "Continual Learning Across 5 Skewed Subspaces",
+      "title_zh": "5 个倾斜子空间下的无遗忘持续学习",
+      "description": "Learn 5 sequential tasks with <= 40 task_oracle calls/task and aux <= 42,112 B in isolated Process A_t, then evaluate all seen tasks in Process B_t using weights only.",
+      "description_zh": "在隔离进程 A_t 中以每任务 <= 40 次 task_oracle 调用及 aux <= 42,112 B 依次学习 5 个任务，随后在仅传入 weights 的隔离进程 B_t 中评估所有已学任务的准确率与后向遗忘。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 45.0,
+        "memory_mb": 512,
+        "max_bytes": 42112,
+        "max_calls": 40,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "init_learner",
+          "adapt_task",
+          "predict_task"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "continual_score",
+        "direction": "max",
+        "pass_threshold": 0.8,
+        "sota_value": 0.8625
+      },
+      "spec_sha256": "8da0b0d7ffa944965b472778853687f117789e2c24dde34c9eeb5cedc72d6548",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b3-deep-reasoning-loop",
+      "bottleneck_id": "B3",
+      "title": "Bounded Deep Reasoning Loop (<= 48 step_oracle calls)",
+      "title_zh": "有界深度推理循环 (<= 48 次 step_oracle 调用)",
+      "description": "Navigate permuted deceptive reasoning DAGs of depth 20..40 to the goal node using <= 48 host-enforced frontier step_oracle calls per instance.",
+      "description_zh": "在深度 20..40 的扰动欺骗性推理有向无环图中，以每实例 <= 48 次宿主可达性检查 step_oracle 调用到达目标节点。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": null,
+        "max_calls": 48,
+        "max_steps": 48,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "solve_reasoning_chain"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "solve_rate",
+        "direction": "max",
+        "pass_threshold": 0.9,
+        "sota_value": 1.0
+      },
+      "spec_sha256": "2678ee7e9bb04f68a492a5e475db8d99858487bdd631aca7e218b75afd25e3f6",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b4-sample-efficient-opt",
+      "bottleneck_id": "B4",
+      "title": "Sample-Efficient Ill-Conditioned Optimization (<= 80 grad_oracle calls)",
+      "title_zh": "高条件数病态目标函数样本高效优化 (<= 80 次 grad_oracle 调用)",
+      "description": "Minimize a 32-D non-convex cosine-perturbed quadratic (kappa=1000) to relative gap <= 1e-4 using strictly <= 80 host-owned grad_oracle calls.",
+      "description_zh": "在严格不超过 80 次宿主 grad_oracle 调用内，将条件数为 1000 的 32 维非凸目标函数优化至相对最优间隙 <= 1e-4。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": null,
+        "max_calls": 80,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "optimize"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "worst_rel_gap",
+        "direction": "min",
+        "pass_threshold": 0.0001,
+        "sota_value": 2.993406803640723e-08
+      },
+      "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b5-length-extrapolation",
+      "bottleneck_id": "B5",
+      "title": "Algorithmic Length Extrapolation (L<=16 -> L=1024, <=32 KB)",
+      "title_zh": "算法长度外推 (L<=16 训练 -> L=1024 测试, <=32 KB)",
+      "description": "Fit an automaton transduction model (model_bytes <= 32,768 B) on L<=16 sequences in Process A, then generalize at >= 0.95 accuracy across L in {16, 64, 256, 1024} in Process B.",
+      "description_zh": "在进程 A 中仅基于长度 L<=16 的序列拟合模型（<= 32,768 B），随后在隔离进程 B 中对 L in {16, 64, 256, 1024} 全部达到 >= 0.95 准确率。",
+      "track": "track_b_python",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": 32768,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": null,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "fit",
+          "predict"
+        ],
+        "entrypoint_module": "submission"
+      },
+      "metrics": {
+        "primary_metric": "min_extrap_accuracy",
+        "direction": "max",
+        "pass_threshold": 0.95,
+        "sota_value": 1.0
+      },
+      "spec_sha256": "246d798c58d91f6052777201ae8feaaf2ebdae87ca2595cf057d1459e47ea7a6",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    },
+    {
+      "task_id": "b6-low-rank-tensor",
+      "bottleneck_id": "B6",
+      "title": "Exact Low-Rank Bilinear Matrix Multiplication Tensors",
+      "title_zh": "精确低秩双线性矩阵乘法张量分解",
+      "description": "Provide zero-tolerance exact rational (U, V, W) factorizations for <3,3,3> (R<=23), <3,4,5> (R<=48), and <4,4,4> (R<=49) verified in fractions.Fraction arithmetic.",
+      "description_zh": "提交 <3,3,3> (R<=23)、<3,4,5> (R<=48) 与 <4,4,4> (R<=49) 的精确有理数张量分解 (U, V, W)，以零误差有理数缩并严格校验。",
+      "track": "track_a_exact",
+      "claim_mode": "exclusive_lease",
+      "arena_fallback": true,
+      "status": "open",
+      "active_lease_id": null,
+      "active_claimant_login": null,
+      "active_claimant_id": null,
+      "crowding_score": 0,
+      "budget": {
+        "time_limit_s": 30.0,
+        "memory_mb": 512,
+        "max_bytes": null,
+        "max_calls": null,
+        "max_steps": null,
+        "max_iters": null,
+        "max_rank": 120,
+        "max_k": null
+      },
+      "api_signature": {
+        "functions": [
+          "openrsi.tensor_decomp.v1"
+        ],
+        "entrypoint_module": "decomp.json"
+      },
+      "metrics": {
+        "primary_metric": "total_rank",
+        "direction": "min",
+        "pass_threshold": 120.0,
+        "sota_value": 119.0
+      },
+      "spec_sha256": "1a44b60721cf06d7f4a3313c2698f55b877541a9936fd5f8ba97bedd727d43ea",
+      "companion_task_id": null,
+      "parent_artifact_addr": null
+    }
+  ]
+}

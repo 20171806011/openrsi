@@ -1,0 +1,10 @@
+{
+  "schema_version": "openrsi.config.v1",
+  "repo_owner": "20171806011",
+  "repo_name": "openrsi",
+  "pages_url": "https://20171806011.github.io/openrsi/",
+  "live_api_url": "",
+  "health_timeout_ms": 2500,
+  "default_mode": "github_native",
+  "cors_enabled": true
+}
