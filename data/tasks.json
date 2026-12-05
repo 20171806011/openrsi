@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.tasks.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
+  "updated_at": "2026-12-05T06:47:20Z",
   "tasks": [
     {
       "task_id": "b1-kv-quant-2bit",
@@ -305,11 +305,11 @@
       "track": "track_b_python",
       "claim_mode": "exclusive_lease",
       "arena_fallback": true,
-      "status": "open",
-      "active_lease_id": null,
-      "active_claimant_login": null,
-      "active_claimant_id": null,
-      "crowding_score": 0,
+      "status": "leased",
+      "active_lease_id": "lease-b4-sample-efficient-opt-216461223-0001",
+      "active_claimant_login": "20171806011",
+      "active_claimant_id": 216461223,
+      "crowding_score": 1,
       "budget": {
         "time_limit_s": 30.0,
         "memory_mb": 512,

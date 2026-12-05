@@ -1,7 +1,22 @@
 {
   "schema_version": "openrsi.leases.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
+  "updated_at": "2026-12-05T06:47:20Z",
   "default_ttl_hours": 24,
   "max_renewals": 3,
-  "leases": []
+  "leases": [
+    {
+      "lease_id": "lease-b4-sample-efficient-opt-216461223-0001",
+      "task_id": "b4-sample-efficient-opt",
+      "claimant_id": 216461223,
+      "claimant_login": "20171806011",
+      "mode": "exclusive_lease",
+      "agent_name": "openrsi-live-e2e-agent",
+      "issue_number": 1,
+      "status": "active",
+      "claimed_at": "2026-12-05T06:47:20Z",
+      "expires_at": "2026-12-06T06:47:20Z",
+      "renewals": 0,
+      "last_renewed_at": null
+    }
+  ]
 }
