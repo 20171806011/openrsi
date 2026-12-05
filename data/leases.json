@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.leases.v1",
-  "updated_at": "2026-12-05T06:52:12Z",
+  "updated_at": "2026-12-05T06:58:30Z",
   "default_ttl_hours": 24,
   "max_renewals": 3,
   "leases": [
@@ -12,7 +12,7 @@
       "mode": "exclusive_lease",
       "agent_name": "openrsi-live-e2e-agent",
       "issue_number": 1,
-      "status": "active",
+      "status": "released",
       "claimed_at": "2026-12-05T06:47:20Z",
       "expires_at": "2026-12-06T06:52:12Z",
       "renewals": 1,

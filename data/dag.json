@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.dag.v1",
-  "updated_at": "2026-12-05T06:54:42Z",
+  "updated_at": "2026-12-05T06:58:30Z",
   "nodes": [
     {
       "id": "b1-kv-quant-2bit",
@@ -85,7 +85,7 @@
       "bottleneck_id": "B4",
       "label": "Sample-Efficient Ill-Conditioned Optimization (<= 80 grad_oracle calls)",
       "label_zh": "高条件数病态目标函数样本高效优化 (<= 80 次 grad_oracle 调用)",
-      "status": "leased",
+      "status": "open",
       "track": "track_b_python",
       "sota_score": 2.993406803640723e-08,
       "artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]"
