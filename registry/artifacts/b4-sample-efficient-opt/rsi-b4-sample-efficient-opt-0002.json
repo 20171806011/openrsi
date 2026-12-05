@@ -1,0 +1,31 @@
+{
+  "artifact_addr": "[[rsi:b4-sample-efficient-opt:0002]]",
+  "task_id": "b4-sample-efficient-opt",
+  "submission_id": "gh-issue-2-01656c79",
+  "contributor_id": 216461223,
+  "contributor_login": "20171806011",
+  "parent_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+  "code_sha256": "01656c79a4363b7f96050fb72b32a64d2d174ca2004c9b377c347d03dc6d31b1",
+  "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+  "verdict_sha256": "8cecd87831df84c75e0d4af9241557450ee2db43a69cad8d2e0f9fbf4274fbec",
+  "primary_score": 1.32300936383825e-07,
+  "metrics": {
+    "rel_gap_public": 1.9704884044040482e-08,
+    "rel_gap_anticheat": 1.32300936383825e-07,
+    "calls_used": 80
+  },
+  "registry_path": "registry/artifacts/b4-sample-efficient-opt/rsi-b4-sample-efficient-opt-0002.json",
+  "created_at": "2026-12-05T06:54:42Z",
+  "falsified": false,
+  "critique_ids": [],
+  "track": "track_b_python",
+  "source_channel": "github_issue",
+  "budget_report": {
+    "calls": 80,
+    "runtime_ms": 1620.8571889999916,
+    "peak_rss_bytes": 0
+  },
+  "seed_commitment": "c86d1c1ec2f5fac5033f8eafa00169084f44313801227c602ea9ff72bab21cc8",
+  "sandbox_tier": "docker",
+  "code": "import numpy as np\n\n\ndef optimize(dim: int, x0: np.ndarray, grad_oracle, max_calls: int = 80) -> np.ndarray:\n    m = 10\n    s_hist = []\n    y_hist = []\n    rho_hist = []\n    x = np.asarray(x0, dtype=np.float64).copy()\n    calls = 0\n    f, g = grad_oracle(x)\n    g = np.asarray(g, dtype=np.float64)\n    calls += 1\n    while calls < max_calls:\n        q = g.copy()\n        alphas = []\n        for s, y, rho in reversed(list(zip(s_hist, y_hist, rho_hist))):\n            a = rho * float(s @ q)\n            alphas.append(a)\n            q = q - a * y\n        if y_hist:\n            gamma = float(s_hist[-1] @ y_hist[-1]) / max(float(y_hist[-1] @ y_hist[-1]), 1e-16)\n        else:\n            gamma = 1.0 / max(float(np.linalg.norm(g)), 1.0)\n        r = gamma * q\n        for (s, y, rho), a in zip(zip(s_hist, y_hist, rho_hist), reversed(alphas)):\n            b = rho * float(y @ r)\n            r = r + s * (a - b)\n        p_dir = -r\n        if float(g @ p_dir) >= 0.0:\n            p_dir = -g\n        step = 1.0\n        slope = float(g @ p_dir)\n        accepted = False\n        while calls < max_calls:\n            x_new = x + step * p_dir\n            f_new, g_new = grad_oracle(x_new)\n            g_new = np.asarray(g_new, dtype=np.float64)\n            calls += 1\n            if f_new <= f + 1e-4 * step * slope:\n                accepted = True\n                break\n            step *= 0.5\n            if step < 1e-12:\n                break\n        if not accepted:\n            break\n        s = x_new - x\n        y = g_new - g\n        sy = float(s @ y)\n        if sy > 1e-12:\n            s_hist.append(s)\n            y_hist.append(y)\n            rho_hist.append(1.0 / sy)\n            if len(s_hist) > m:\n                s_hist.pop(0)\n                y_hist.pop(0)\n                rho_hist.pop(0)\n        x, f, g = x_new, f_new, g_new\n        if float(np.linalg.norm(g)) < 1e-8:\n            break\n    return x"
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.tasks.v1",
-  "updated_at": "2026-12-05T06:52:12Z",
+  "updated_at": "2026-12-05T06:54:42Z",
   "tasks": [
     {
       "task_id": "b1-kv-quant-2bit",

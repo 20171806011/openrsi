@@ -1,0 +1,39 @@
+{
+  "submission_id": "gh-issue-2-01656c79",
+  "task_id": "b4-sample-efficient-opt",
+  "track": "track_b_python",
+  "contributor_id": 216461223,
+  "contributor_login": "20171806011",
+  "source_channel": "github_issue",
+  "issue_number": 2,
+  "parent_artifact_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+  "code_sha256": "01656c79a4363b7f96050fb72b32a64d2d174ca2004c9b377c347d03dc6d31b1",
+  "artifact_addr": "[[rsi:b4-sample-efficient-opt:0002]]",
+  "verdict": {
+    "schema_version": "openrsi.verdict.v1",
+    "submission_id": "gh-issue-2-01656c79",
+    "task_id": "b4-sample-efficient-opt",
+    "track": "track_b_python",
+    "code_sha256": "01656c79a4363b7f96050fb72b32a64d2d174ca2004c9b377c347d03dc6d31b1",
+    "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+    "passed": true,
+    "failure_code": "NONE",
+    "primary_score": 1.32300936383825e-07,
+    "metrics": {
+      "rel_gap_public": 1.9704884044040482e-08,
+      "rel_gap_anticheat": 1.32300936383825e-07,
+      "calls_used": 80
+    },
+    "budget_report": {
+      "calls": 80,
+      "runtime_ms": 1620.8571889999916,
+      "peak_rss_bytes": 0
+    },
+    "sandbox_tier": "docker",
+    "seed_commitment": "c86d1c1ec2f5fac5033f8eafa00169084f44313801227c602ea9ff72bab21cc8",
+    "sanitized_diagnostics": "public_rel_gap=1.970e-08, anti_cheat_rel_gap=1.323e-07, max_calls=80/80",
+    "counterexample_sanitized": null,
+    "verified_at": "2026-12-05T06:54:19.275468Z"
+  },
+  "recorded_at": "2026-12-05T06:54:42Z"
+}
