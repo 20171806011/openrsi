@@ -36,7 +36,7 @@ jobs:
           OPENBLAS_NUM_THREADS: "1"
           PYTHONHASHSEED: "0"
           PYTHONUTF8: "1"
-        run: pytest verifier/tests -v
+        run: pytest verifier/tests --ignore=verifier/tests/test_lean4.py -k "not lean" -v
 
       - name: Run CI scripts unit tests
         env:

@@ -654,9 +654,28 @@ def build_worker_bootstrap(*, preload_numpy: bool = True, preload_scipy: bool = 
     blocked_mod_attrs_literal = repr(sorted(_BLOCKED_IMPORT_MEMBERS | BANNED_ATTRS))
     numpy_block = (
         """
+    import warnings as _warnings
     import numpy as np
     import numpy.linalg
     import numpy.fft
+    with _warnings.catch_warnings():
+        _warnings.simplefilter("ignore")
+        for _np_pre in ("numpy.core._dtype", "numpy._core._dtype", "numpy._core.einsumfunc"):
+            try:
+                __import__(_np_pre)
+            except Exception:
+                pass
+    try:
+        _w_m = np.eye(2, dtype=np.float64)
+        _ = np.linalg.inv(_w_m)
+        _ = np.linalg.norm(_w_m, axis=1, keepdims=True)
+        _ = np.einsum("ij,jk->ik", _w_m, _w_m)
+        _ = np.einsum("ni,ij,nj->n", _w_m, _w_m, _w_m)
+        _ = np.median(_w_m)
+        _ = np.where(_w_m > 0.5)
+        _ = np.outer(_w_m[0], _w_m[1])
+    except Exception:
+        pass
 """
         if preload_numpy
         else """
