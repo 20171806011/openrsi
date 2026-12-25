@@ -141,7 +141,7 @@ Covered in `tests/e2e/test_tier4_scenarios.py` (15 end-to-end scenarios):
 
 ## 5. Windows Python 3.12 Environment & Compatibility Notes
 
-1. **Non-ASCII Workspace Path (`C:\Users\李则徐\...`)**:
+1. **Non-ASCII Workspace Path (`<USER_HOME>\...`)**:
    - `deterministic_env` forces `PYTHONUTF8=1`, `PYTHONIOENCODING=utf-8`, `PYTHONHASHSEED=0`, `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`.
    - All file I/O and `subprocess.run` calls specify explicit `encoding="utf-8", errors="replace"`.
 2. **Absence of Local Docker on Windows**:

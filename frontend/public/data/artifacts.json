@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.artifacts.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
+  "updated_at": "2026-12-05T06:54:42Z",
   "artifacts": [
     {
       "artifact_addr": "[[rsi:b1-kv-quant-2bit:0001]]",
@@ -220,6 +220,27 @@
       },
       "registry_path": "registry/artifacts/b6-low-rank-tensor/rsi-b6-low-rank-tensor-0001.json",
       "created_at": "2026-12-03T19:09:51Z",
+      "falsified": false,
+      "critique_ids": []
+    },
+    {
+      "artifact_addr": "[[rsi:b4-sample-efficient-opt:0002]]",
+      "task_id": "b4-sample-efficient-opt",
+      "submission_id": "gh-issue-2-01656c79",
+      "contributor_id": 216461223,
+      "contributor_login": "20171806011",
+      "parent_addr": "[[rsi:b4-sample-efficient-opt:0001]]",
+      "code_sha256": "01656c79a4363b7f96050fb72b32a64d2d174ca2004c9b377c347d03dc6d31b1",
+      "spec_sha256": "74f548153dc225f61a73c65ef5ff45b0a025fe519cd38bd777b6c2b0f3ef632a",
+      "verdict_sha256": "8cecd87831df84c75e0d4af9241557450ee2db43a69cad8d2e0f9fbf4274fbec",
+      "primary_score": 1.32300936383825e-07,
+      "metrics": {
+        "rel_gap_public": 1.9704884044040482e-08,
+        "rel_gap_anticheat": 1.32300936383825e-07,
+        "calls_used": 80
+      },
+      "registry_path": "registry/artifacts/b4-sample-efficient-opt/rsi-b4-sample-efficient-opt-0002.json",
+      "created_at": "2026-12-05T06:54:42Z",
       "falsified": false,
       "critique_ids": []
     }

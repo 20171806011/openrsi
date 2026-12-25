@@ -1,14 +1,14 @@
 {
   "schema_version": "openrsi.status.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
-  "ledger_commit": "day1-seed",
+  "updated_at": "2026-12-05T06:58:30Z",
+  "ledger_commit": "86d83d8",
   "platform_mode": "github_native",
   "counts": {
     "bottlenecks": 6,
     "tasks_total": 10,
     "tasks_open": 10,
     "active_leases": 0,
-    "verified_artifacts": 10,
+    "verified_artifacts": 11,
     "graveyard_entries": 0,
     "critiques": 0
   },

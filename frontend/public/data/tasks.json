@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.tasks.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
+  "updated_at": "2026-12-05T06:58:30Z",
   "tasks": [
     {
       "task_id": "b1-kv-quant-2bit",
@@ -309,7 +309,7 @@
       "active_lease_id": null,
       "active_claimant_login": null,
       "active_claimant_id": null,
-      "crowding_score": 0,
+      "crowding_score": 1,
       "budget": {
         "time_limit_s": 30.0,
         "memory_mb": 512,

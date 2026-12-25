@@ -1,6 +1,6 @@
 {
   "schema_version": "openrsi.leaderboard.v1",
-  "updated_at": "2026-12-03T19:09:51Z",
+  "updated_at": "2026-12-05T06:54:42Z",
   "entries": [
     {
       "task_id": "b1-kv-quant-2bit",
@@ -222,6 +222,27 @@
       "is_sota": true,
       "is_pareto": true,
       "verified_at": "2026-12-03T19:10:52.008358Z"
+    },
+    {
+      "task_id": "b4-sample-efficient-opt",
+      "artifact_addr": "[[rsi:b4-sample-efficient-opt:0002]]",
+      "submission_id": "gh-issue-2-01656c79",
+      "contributor_id": 216461223,
+      "contributor_login": "20171806011",
+      "track": "track_b_python",
+      "primary_score": 1.32300936383825e-07,
+      "secondary_metrics": {
+        "rel_gap_public": 1.9704884044040482e-08,
+        "rel_gap_anticheat": 1.32300936383825e-07,
+        "calls_used": 80
+      },
+      "resource_footprint": {
+        "runtime_ms": 1620.8571889999916,
+        "calls": 80
+      },
+      "is_sota": false,
+      "is_pareto": true,
+      "verified_at": "2026-12-05T06:54:19.275468Z"
     }
   ],
   "pareto_frontiers": {
@@ -247,7 +268,8 @@
       "[[rsi:b3-deep-reasoning-loop:0001]]"
     ],
     "b4-sample-efficient-opt": [
-      "[[rsi:b4-sample-efficient-opt:0001]]"
+      "[[rsi:b4-sample-efficient-opt:0001]]",
+      "[[rsi:b4-sample-efficient-opt:0002]]"
     ],
     "b5-length-extrapolation": [
       "[[rsi:b5-length-extrapolation:0001]]"

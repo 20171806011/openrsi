@@ -32,7 +32,7 @@ OpenRSI is a dual-mode, cheat-resistant, GitHub-native + portable live-server pl
                │ OPENBLAS_NUM_THREADS=1, 3-Tier Sandbox (Docker ->  │
                │ Linux unshare+seccomp -> Subprocess/Audit/Watchdog)│
                │ Split-Proc IPC, Host Oracles, Anti-Cheat Seeds     │
-               │ 9 Calibrated Day-1 Tasks (B1–B6) + Lean 4 Checker  │
+               │ 10 Calibrated Day-1 Tasks (B1–B6) + Lean 4 Checker │
                └────────────────────────────────────────────────────┘
                                          ▲
                                          │
@@ -164,7 +164,7 @@ Every requirement from `ORIGINAL_REQUEST.md` is assigned to a milestone below. Z
 ## Code Layout
 
 ```text
-C:\Users\李则徐\.gemini\antigravity\scratch\openrsi\
+<OPENRSI_ROOT>/
 ├── .gitattributes
 ├── .gitignore
 ├── README.md
